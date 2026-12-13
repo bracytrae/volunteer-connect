@@ -6,7 +6,15 @@
 - Fresh disposable PostgreSQL 16 integration checks passed: repeatable initialization, filters, details, recommendations, registration, cancellation, and preserved service hours.
 - Linux amd64 Docker build passed; initial image uploaded as `us-central1-docker.pkg.dev/recipe-sharing-app-cloud/volunteerconnect/app:bootstrap-20261212`.
 - Browser checks passed for recommendations, category filtering, details, registration, hour logging, cancellation, and persistence after refresh.
-- Cloud SQL was stopped during the requested pause and restarted when work resumed. Cloud verification is in progress; this entry does not claim live deployment success.
+- Cloud SQL was stopped during the requested pause and restarted when work resumed.
+
+## December 12, 2026 — verified cloud candidate
+
+- Cloud SQL initialized successfully through migration execution `volunteerconnect-migrate-dq2q4`.
+- Candidate revision `volunteerconnect-00002-tuw` passed read-only API checks for health, readiness, opportunities, details, filters, recommendations, and dashboard.
+- Browser testing against the cloud candidate verified sample registration, logging 0.25 hours, cancellation, recommendations, and preservation of the completed hours after refresh. The shared demo retains this small sample hour log as verification data.
+- [GitHub CI run 49063049700](https://github.com/bracytrae/volunteer-connect/actions/runs/49063049700) passed API tests, real PostgreSQL integration, and Docker build for implementation commit `504b365364f9a595a8a5530467f4162e30bb013b`.
+- Automatic main-branch rollout is verified separately after merging the reviewed implementation.
 
 ## Infrastructure and rollout
 
