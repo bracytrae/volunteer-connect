@@ -35,4 +35,6 @@ After the developer requested stopping paid database compute, Codex stopped Clou
 
 Codex added a direct migration URL option, allowed more connection time for sleeping hosted databases, and reconciled setup, architecture, AI attribution and rollback documentation. Twenty-six tests and fresh PostgreSQL integration passed and the Linux image built. Automatic deployment of these final branch changes remains pending until PR merge.
 
+The developer explicitly approved deleting the old paid database and backups after the Neon app and portable backup were verified. Codex disabled final/retained backups, deleted `volunteerconnect-db`, verified the delete operation completed and confirmed empty project-level SQL instance/backup inventories. The old cloud-only demonstration history was discarded with approval; no claim of reversing already accrued charges is made.
+
 Specific corrections made during assistance: real integration checks supplement mocked API tests; cancellation preserves completed hours; unknown volunteer dates are not invented; quota-limited free database hosting is not described as an unconditional free Google Cloud deployment. Source comments identify assisted implementation sections. The developer remains responsible for reviewing the code, providing actual time tracking and personal reflections, and approving irreversible cleanup.

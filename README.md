@@ -4,7 +4,7 @@ VolunteerConnect helps college students discover real volunteer programs, save o
 
 ## Current deployment status
 
-The [Google Cloud application](https://volunteerconnect-935566074245.us-central1.run.app) now uses **Neon Free PostgreSQL**. Revision `volunteerconnect-00009-bem` passed API and browser checks on December 12, 2026. Search, recommendations, saving, hour logging, removal and refresh persistence work online. The old Cloud SQL instance remains stopped pending explicit cleanup approval and can still have storage costs. Final branch changes and their automatic main deployment are tracked separately in the [submission checklist](docs/FINAL_SUBMISSION.md).
+The [Google Cloud application](https://volunteerconnect-935566074245.us-central1.run.app) now uses **Neon Free PostgreSQL**. Revision `volunteerconnect-00009-bem` passed API and browser checks on December 12, 2026. Search, recommendations, saving, hour logging, removal and refresh persistence work online. The old Cloud SQL instance was deleted with explicit approval; project-level checks found no retained/final backups. Final branch rollout evidence is available in [GitHub Actions](https://github.com/bracytrae/volunteer-connect/actions), with remaining coursework checks in the [submission checklist](docs/FINAL_SUBMISSION.md).
 
 ## Technology and architecture
 
@@ -84,9 +84,9 @@ This integration check creates sample registrations and hour logs. Never run it 
 
 The workflow tests first, builds/pushes the image, runs the migration job, and deploys a candidate without moving traffic. Read-only checks verify database-backed endpoints before promoting the tested revision. See [deployment and verification record](docs/DEPLOYMENT.md) for actual results and operations.
 
-Cloud Run can scale to zero. **Cloud SQL has ongoing charges without app visitors.** Stopping it reduces compute charges but leaves storage/IP costs and disables database-backed features. See [Google pricing](https://cloud.google.com/sql/pricing).
+Cloud Run can scale to zero. The former Cloud SQL instance and its backup retention have been removed. Stopping Cloud SQL alone would leave storage/IP costs; the approved deletion eliminated that database resource. Previously accrued charges are not reversed. See [Google pricing](https://cloud.google.com/sql/pricing).
 
-Neon Free is a separate provider plan with resource quotas. Google Cloud Run, builds, registry storage, secrets and network usage can still incur charges; a free database does not guarantee a zero Google Cloud bill. The old database should only be deleted after migration, verification and explicit cleanup approval.
+Neon Free is a separate provider plan with resource quotas. Google Cloud Run, builds, registry storage, secrets and network usage can still incur charges; a free database does not guarantee a zero Google Cloud bill. A portable local backup was restored and verified before the approved Cloud SQL deletion.
 
 ## AI-assisted development
 
@@ -116,6 +116,7 @@ Examples of iteration include supplementing mocked queries with real PostgreSQL 
 - [Jira board](https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2)
 - [Sprint 2 notes](docs/SPRINT2_CICD.md) and [AI assistance log](docs/AI_USAGE_LOG.md)
 - [Sprint 3 feature review and retrospective](docs/SPRINT3_FEATURES.md)
+- [Prepared Confluence project documentation](docs/CONFLUENCE_PROJECT.md) (publishing/access verification still required)
 - [Final project evidence checklist](docs/FINAL_SUBMISSION.md)
 
 This class demonstration has no individual sign-in, data isolation, event capacity management, or independent verification of self-reported hours. Recommendations rank the real catalog's text. A production release would require individual accounts and authorization.

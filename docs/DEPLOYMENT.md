@@ -7,7 +7,7 @@ PR #3 and PR #4 were merged and automatically deployed successfully:
 - [Main run 49063768494](https://github.com/bracytrae/volunteer-connect/actions/runs/49063768494), merge `5bf2b437db7acf1f78c3f87b553cd668b2fcf380`.
 - [Main run 49065508692](https://github.com/bracytrae/volunteer-connect/actions/runs/49065508692), merge `a955fdba8d879f408362338ba3f439caaadd2698`; revision `volunteerconnect-00007-niz` served 12 real listings with official links.
 
-The developer subsequently requested stopping `volunteerconnect-db` and moving to a free database. It remains stopped pending cleanup approval. The live app now works with Neon; Cloud SQL is no longer a dependency of the active revision or migration job. Its storage and backup costs can remain until cleanup.
+The developer subsequently requested stopping `volunteerconnect-db` and moving to a free database. The live app now works with Neon; Cloud SQL is no longer a dependency. After verified backup/restore and explicit deletion approval, the old instance was deleted. Operation `d9df5504-79c8-4b8c-860c-1fca00000032` completed successfully. The project instance list and retained/final backup list are empty. No final paid backup was created, and backup retention on deletion was disabled.
 
 ## Neon migration and live verification — December 12, 2026
 
@@ -21,7 +21,7 @@ The developer subsequently requested stopping `volunteerconnect-db` and moving t
 - Browser checks verified 12 listings, Research filtering, matching recommendations, full Zooniverse details/source link, saving, a demonstration 0.25-hour entry, removal and refresh. The completed log survived removal and total hours remained 2.75.
 - Final branch tests: 26 Jest/Supertest checks and fresh PostgreSQL integration passed; Linux amd64 image `volunteerconnect:neon-final` built. Final automatic deployment evidence must be recorded after the final PR merges.
 
-The old stopped Cloud SQL copy may contain different historical demonstration data (including the earlier 0.25-hour cloud test). It has not been exported or deleted during this migration. The restored local database and new Neon backup preserve the assignment dataset, not an assertion that every old Cloud SQL row was copied.
+The old Cloud SQL copy contained different historical demonstration data (including the earlier 0.25-hour cloud test). The user explicitly approved discarding its cloud-only demo history after the working Neon replacement and portable backup were verified. The old instance has been deleted. The restored local database and new Neon backup preserve the assignment dataset, not an assertion that every old Cloud SQL row was copied.
 
 ## December 12, 2026 — local verification
 
@@ -87,7 +87,7 @@ The web pool has at most five connections and closes idle connections after 30 s
 
 ## Cost and pause/resume
 
-The app uses zero minimum instances and a low maximum count. Cloud SQL uses `db-f1-micro`, 10 GB SSD, daily backups, and deletion protection. The approved estimate is roughly $10–15/month while running, plus usage-dependent app/build/registry costs; it is not a spending cap.
+The app uses zero minimum instances and a low maximum count. The former Cloud SQL configuration was `db-f1-micro`, 10 GB SSD and daily backups, with an estimate of roughly $10–15/month plus other usage; it was not a spending cap. That instance has now been deleted with no retained/final backups. Existing accrued charges are not refunded by deletion. Neon remains on Free; other Google Cloud usage can still cost money beyond allowances.
 
 The following commands describe the historical Cloud SQL pause/resume procedure. **Do not restart the retired database for normal app operation.** Neon is the active provider; keep it on Free and avoid background polling that defeats idle suspension.
 
@@ -103,7 +103,7 @@ Restart it:
 gcloud sql instances patch volunteerconnect-db --activation-policy=ALWAYS --project=recipe-sharing-app-cloud
 ```
 
-Stopping an active database disables its dependent features. The app now uses Neon, so the stopped Cloud SQL instance no longer affects it. Cloud SQL storage/IP/backup charges can remain. Deletion is irreversible and requires explicit cleanup approval; verify backup and current app operation first. Neon Free has quotas, while Cloud Run/build/registry/secret/network usage can still incur charges beyond free allowances.
+Stopping an active database disables its dependent features. The app now uses Neon and the former Cloud SQL instance has been deleted. Deletion was explicitly approved after verified backup and current app operation. Neon Free has quotas, while Cloud Run/build/registry/secret/network usage can still incur charges beyond free allowances.
 
 ## Sources
 

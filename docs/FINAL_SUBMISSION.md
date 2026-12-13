@@ -27,7 +27,7 @@ This checklist maps the supplied 200-point rubric to evidence. It records verifi
 - Official-source catalog: https://github.com/bracytrae/volunteer-connect/pull/4
 - Successful catalog automatic deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49065508692
 
-The app now uses Neon, so the stopped Cloud SQL instance is no longer required. Neither supplied technical resource requires Cloud SQL specifically. A fresh portable backup was restored in local PostgreSQL and compared with live Neon across all four tables. It contains the assignment dataset and two demonstration hour logs, not an exact snapshot of the retired Cloud SQL copy.
+The app now uses Neon, and the former Cloud SQL instance was deleted with explicit approval. Project-level checks found no remaining SQL instances or retained/final backups. Neither supplied technical resource requires Cloud SQL specifically. A fresh portable backup was restored in local PostgreSQL and compared with live Neon across all four tables. It contains the assignment dataset and two demonstration hour logs, not an exact snapshot of the retired Cloud SQL copy.
 
 ## Final acceptance checklist
 
@@ -38,7 +38,7 @@ The app now uses Neon, so the stopped Cloud SQL instance is no longer required. 
 - [ ] Merge reviewed final PR; verify its automatic deployment and public endpoints.
 - [ ] Verify data persists across the deployment.
 - [ ] Verify Neon remains on Free and can suspend while idle; document quota/cold-start limits.
-- [ ] Resolve paid Cloud SQL storage and backup retention after exact cleanup approval.
+- [x] Resolve paid Cloud SQL storage and backup retention after exact cleanup approval.
 - [ ] Verify Jira's Sprint 2 name is `Sprint 2: Production Ready`, with story points and acceptance criteria.
 - [ ] Verify Jira records all three sprints, actual completed work and actual time.
 - [ ] Record reviews and retrospectives for all three sprints without inventing developer reflections.
