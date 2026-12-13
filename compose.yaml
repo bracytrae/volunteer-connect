@@ -17,6 +17,7 @@ services:
       retries: 15
   web:
     build: .
+    command: ["sh", "-c", "node scripts/migrate.cjs && node src/server.js"]
     ports:
       - "3000:3000"
     environment:

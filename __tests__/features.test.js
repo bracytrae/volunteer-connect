@@ -68,3 +68,28 @@ test('overlong interest profiles are rejected', async () => {
   await request(app).get('/api/recommendations').query({ interests: 'x'.repeat(501) }).expect(400);
   expect(db.query).not.toHaveBeenCalled();
 });
+
+test('official catalog has distinct HTTPS sources and honest ongoing schedules', () => {
+  const catalog = require('../db/real-opportunities.json');
+  expect(catalog.length).toBeGreaterThanOrEqual(12);
+  expect(new Set(catalog.map(o => o.source_url)).size).toBe(catalog.length);
+  for (const o of catalog) {
+    expect(new URL(o.source_url).protocol).toBe('https:');
+    expect(o.event_date).toBeNull();
+    expect(o.schedule.length).toBeGreaterThan(5);
+    expect(o.verified_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
+test('categories reflect the real programs, including remote research', async () => {
+  const response = await request(app).get('/api/categories').expect(200);
+  expect(response.body.categories).toContain('Research');
+  expect(response.body.categories).toContain('Accessibility');
+  expect(db.query).not.toHaveBeenCalled();
+});
+
+test('recommendations support ongoing opportunities without fabricated dates', () => {
+  const matches = recommend([{ ...events[1], event_date: null }], 'education');
+  expect(matches[0].event_date).toBeNull();
+  expect(matches[0].score).toBeGreaterThan(0);
+});

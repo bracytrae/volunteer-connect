@@ -25,6 +25,7 @@ async function api(endpoint, options = {}) {
 }
 
 function dateLabel(value) {
+  if (!value) return 'Ongoing — choose a shift with the organization';
   const datePart = String(value).slice(0, 10);
   const date = new Date(`${datePart}T12:00:00`);
   return Number.isNaN(date.getTime()) ? datePart : date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -44,8 +45,13 @@ async function showDetails(id) {
     document.querySelector('#event-organization').textContent = o.organization;
     document.querySelector('#event-description').textContent = o.description;
     document.querySelector('#event-date').textContent = `Date: ${dateLabel(o.event_date)}`;
+    if (o.schedule) document.querySelector('#event-date').textContent = `Schedule: ${o.schedule}`;
     document.querySelector('#event-location').textContent = `Location: ${o.location}`;
     document.querySelector('#event-category').textContent = `Category: ${o.category}`;
+    document.querySelector('#event-verified').textContent = o.verified_on ? `Official source checked ${dateLabel(o.verified_on)}. Availability and requirements may change.` : '';
+    const source = document.querySelector('#event-source');
+    source.hidden = !o.source_url;
+    if (o.source_url) source.href = o.source_url;
     const dialog = document.querySelector('#event-dialog');
     if (!dialog.open) dialog.showModal();
   } catch (error) { showMessage(error.message, true); }
@@ -62,21 +68,29 @@ function renderCards(target, matches, emptyMessage) {
     card.append(el('p', 'description', opportunity.description.length > 110 ? `${opportunity.description.slice(0, 110)}…` : opportunity.description));
     if (opportunity.reason) card.append(el('p', 'recommendation-reason', opportunity.reason));
     const details = el('div', 'event-details');
-    details.append(el('span', '', `📅 ${dateLabel(opportunity.event_date)}`));
+    details.append(el('span', '', `📅 ${opportunity.schedule || dateLabel(opportunity.event_date)}`));
     details.append(el('span', '', `📍 ${opportunity.location}`));
     card.append(details);
     const detailsButton = el('button', 'secondary-button', 'View event details');
     detailsButton.type = 'button';
     detailsButton.addEventListener('click', () => showDetails(opportunity.id));
     card.append(detailsButton);
-    const button = el('button', 'primary-button', opportunity.registered ? '✓ Registered' : 'Register for event');
+    if (opportunity.source_url) {
+      const official = el('a', 'primary-link official-link', 'View official opportunities ↗');
+      official.href = opportunity.source_url;
+      official.target = '_blank';
+      official.rel = 'noopener noreferrer';
+      card.append(official);
+      card.append(el('p', 'source-note', `Official source · Checked ${dateLabel(opportunity.verified_on)}`));
+    }
+    const button = el('button', 'secondary-button', opportunity.registered ? '✓ Saved to tracker' : 'Save to tracker');
     button.type = 'button';
     button.disabled = opportunity.registered;
     button.addEventListener('click', async () => {
       button.disabled = true;
       try {
         await api('/registrations', { method: 'POST', body: JSON.stringify({ opportunityId: opportunity.id }) });
-        showMessage(`Registered for ${opportunity.title}!`);
+        showMessage(`Saved ${opportunity.title}. Sign up on the organization's website.`);
         await refresh();
       } catch (error) {
         button.disabled = false;
@@ -96,20 +110,20 @@ function renderDashboard(data) {
   const registrations = document.querySelector('#registrations-list');
   registrations.replaceChildren();
   if (!data.registrations.length) {
-    registrations.append(el('p', 'muted', 'No registrations yet. Explore the opportunities below!'));
+    registrations.append(el('p', 'muted', 'No saved opportunities yet. Explore the listings below.'));
   } else {
     for (const r of data.registrations) {
       const row = el('div', 'registration-row');
       row.append(el('strong', '', r.title));
-      row.append(el('small', '', `${dateLabel(r.event_date)} • ${r.location}`));
-      const cancel = el('button', 'secondary-button', 'Cancel registration');
+      row.append(el('small', '', `${r.schedule || dateLabel(r.event_date)} • ${r.location}`));
+      const cancel = el('button', 'secondary-button', 'Remove from saved');
       cancel.type = 'button';
-      cancel.setAttribute('aria-label', `Cancel registration for ${r.title}`);
+      cancel.setAttribute('aria-label', `Remove ${r.title} from saved`);
       cancel.addEventListener('click', async () => {
         cancel.disabled = true;
         try {
           await api(`/registrations/${r.opportunity_id}`, { method: 'DELETE' });
-          showMessage(`Registration cancelled for ${r.title}. Previously logged hours are preserved.`);
+          showMessage(`Removed ${r.title} from saved. Completed hours are preserved. This does not cancel an organization's registration.`);
           await refresh();
         } catch (error) { cancel.disabled = false; showMessage(error.message, true); }
       });
@@ -120,7 +134,7 @@ function renderDashboard(data) {
 
   const select = document.querySelector('#hours-event');
   const previousValue = select.value;
-  select.replaceChildren(new Option('Select an event', ''));
+  select.replaceChildren(new Option('Select an opportunity', ''));
   for (const r of data.registrations) {
     select.append(new Option(r.title, String(r.opportunity_id)));
   }
@@ -168,7 +182,7 @@ async function loadRecommendations() {
   try {
     const result = await api(`/recommendations?${new URLSearchParams({ interests })}`);
     if (requestId !== recommendationRequest) return;
-    note.textContent = interests ? 'Ranked by similarity to your interests.' : 'Add your interests to personalize these upcoming events.';
+    note.textContent = interests ? 'Ranked by similarity to your interests.' : 'Add your interests to personalize these real volunteer programs.';
     renderCards(document.querySelector('#recommendation-grid'), result.recommendations,
       'No matches right now. Try a broader interest, or explore all opportunities below.');
   } catch (error) {
@@ -179,6 +193,12 @@ async function loadRecommendations() {
 }
 
 async function refresh() {
+  if (!document.querySelector('#category').dataset.loaded) {
+    const { categories } = await api('/categories');
+    const select = document.querySelector('#category');
+    select.replaceChildren(new Option('All categories', ''), ...categories.map(c => new Option(c, c)));
+    select.dataset.loaded = 'true';
+  }
   await Promise.all([loadOpportunities(), loadRecommendations(),
     api('/dashboard').then(renderDashboard)]);
 }

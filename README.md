@@ -4,9 +4,13 @@ VolunteerConnect helps college students discover volunteer opportunities, regist
 
 ## Features
 
+The directory now contains 12 real, ongoing volunteer programs from official organization pages, checked December 12, 2026. It includes Twin Cities and remote options. Each listing links to the organization's current openings/application information. Dates and available places are not invented; choose and confirm a shift on the official site. This is a curated directory, not an automatically refreshed feed or a booking integration.
+
+“Save to tracker” stores your interest in the shared class tracker. It does **not** register you with the organization, and removing it does not cancel an external registration. Complete actual sign-up on the official website.
+
 - Search by title, organization, description, location, or category; filter by category and date range.
-- View full event details, register, and cancel registrations.
-- Log service in quarter-hour increments; view registrations, recent activity, and total hours. Cancellation preserves completed hour logs.
+- View full program details, follow official sign-up links, and save/remove opportunities from the tracker.
+- Log service in quarter-hour increments; view saved opportunities, recent activity, and total hours. Removing a saved item preserves completed hour logs.
 - Get interest-based recommendations using local TF-IDF and cosine similarity. Results explain matching words and exclude registered/past events. No generative AI API is called.
 
 ## Run locally
@@ -36,7 +40,7 @@ npm ci
 npm run test:ci
 ```
 
-The 23 Jest/Supertest checks cover API behavior, validation, search parameters, cancellation, and recommendation ranking. CI also creates an isolated PostgreSQL database, checks real database integration, and builds Docker.
+The API/unit checks cover behavior, validation, search parameters, cancellation, recommendation ranking, and the official-source catalog. CI also creates an isolated PostgreSQL database, checks real database integration, and builds Docker.
 
 For manual integration testing, use a **fresh disposable localhost database**:
 
@@ -67,8 +71,8 @@ Cloud Run can scale to zero. **Cloud SQL has ongoing charges without app visitor
 | `GET /api/opportunities?q=&category=&from=&to=` | Search/filter events |
 | `GET /api/opportunities/:id` | Event details |
 | `GET /api/recommendations?interests=` | Up to three interest matches |
-| `POST /api/registrations` | Register with `{opportunityId}` |
-| `DELETE /api/registrations/:opportunityId` | Cancel a registration |
+| `POST /api/registrations` | Save to the tracker with `{opportunityId}` (no external booking) |
+| `DELETE /api/registrations/:opportunityId` | Remove from the tracker (does not cancel externally) |
 | `POST /api/hours` | Log `{opportunityId, hours}` |
 | `GET /api/dashboard` | Registrations, activity, totals |
 

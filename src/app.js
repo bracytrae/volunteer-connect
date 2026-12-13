@@ -2,6 +2,7 @@ const express = require('express');
 const path = require('path');
 const db = require('./db');
 const { recommend } = require('./recommendations');
+const catalog = require('../db/real-opportunities.json');
 
 const app = express();
 const DEMO_STUDENT_ID = 1; // MVP only; replace with authenticated users later.
@@ -14,6 +15,7 @@ const handle = (fn) => (req, res, next) => Promise.resolve(fn(req, res)).catch(n
 const validId = (value) => Number.isSafeInteger(value) && value > 0;
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', app: 'VolunteerConnect' }));
+app.get('/api/categories', (_req, res) => res.json({ categories: [...new Set(catalog.map(o => o.category))].sort() }));
 app.get('/api/ready', handle(async (_req, res) => {
   await db.query('SELECT 1 FROM students WHERE id = $1', [DEMO_STUDENT_ID]);
   res.json({ status: 'ready' });
@@ -30,17 +32,18 @@ app.get('/api/opportunities', handle(async (req, res) => {
   }
   const { rows } = await db.query(`
     SELECT o.id, o.title, o.organization, o.description, o.location,
-           o.event_date, o.category,
+           o.event_date, o.category, o.schedule, o.source_url, o.verified_on,
            EXISTS (
              SELECT 1 FROM registrations r
              WHERE r.opportunity_id = o.id AND r.student_id = $1
            ) AS registered
     FROM opportunities o
-    WHERE ($2 = '' OR STRPOS(LOWER(CONCAT_WS(' ', o.title, o.organization, o.description, o.location, o.category)), LOWER($2)) > 0)
+    WHERE NOT o.is_sample
+      AND ($2 = '' OR STRPOS(LOWER(CONCAT_WS(' ', o.title, o.organization, o.description, o.location, o.category)), LOWER($2)) > 0)
       AND ($3 = '' OR LOWER(o.category) = LOWER($3))
-      AND ($4::date IS NULL OR o.event_date >= $4::date)
-      AND ($5::date IS NULL OR o.event_date <= $5::date)
-    ORDER BY o.event_date ASC, o.id ASC
+      AND ($4::date IS NULL OR o.event_date IS NULL OR o.event_date >= $4::date)
+      AND ($5::date IS NULL OR o.event_date IS NULL OR o.event_date <= $5::date)
+    ORDER BY o.event_date ASC NULLS LAST, o.id ASC
   `, [DEMO_STUDENT_ID, q.trim(), category, from || null, to || null]);
   res.json({ opportunities: rows });
 }));
@@ -61,7 +64,7 @@ app.get('/api/recommendations', handle(async (req, res) => {
     return res.status(400).json({ error: 'Enter up to 500 characters of interests.' });
   }
   const { rows } = await db.query(`SELECT o.* FROM opportunities o
-    WHERE o.event_date >= CURRENT_DATE AND NOT EXISTS (
+    WHERE NOT o.is_sample AND (o.event_date IS NULL OR o.event_date >= CURRENT_DATE) AND NOT EXISTS (
       SELECT 1 FROM registrations r WHERE r.opportunity_id = o.id AND r.student_id = $1
     ) ORDER BY o.event_date, o.id`, [DEMO_STUDENT_ID]);
   res.json({ method: 'Content-based TF-IDF similarity', recommendations: recommend(rows, interests) });
@@ -104,7 +107,7 @@ app.get('/api/dashboard', handle(async (_req, res) => {
     db.query('SELECT id, name, email FROM students WHERE id = $1', [DEMO_STUDENT_ID]),
     db.query(`
       SELECT r.id AS registration_id, o.id AS opportunity_id,
-             o.title, o.organization, o.event_date, o.location
+             o.title, o.organization, o.event_date, o.location, o.source_url, o.schedule
       FROM registrations r
       JOIN opportunities o ON o.id = r.opportunity_id
       WHERE r.student_id = $1

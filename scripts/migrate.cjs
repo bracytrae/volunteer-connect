@@ -3,6 +3,7 @@ const { Client } = require('pg');
 const fs = require('node:fs');
 const path = require('node:path');
 require('dotenv').config();
+const { seedCatalog } = require('./seed-catalog.cjs');
 
 async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 10000 });
@@ -11,6 +12,7 @@ async function main() {
     await client.query('BEGIN');
     await client.query('SELECT pg_advisory_xact_lock(5723601)');
     await client.query(fs.readFileSync(path.join(__dirname, '../db/init.sql'), 'utf8'));
+    await seedCatalog(client);
     await client.query('COMMIT');
     console.log('VolunteerConnect schema initialized successfully. Existing data preserved.');
   } catch (error) {
