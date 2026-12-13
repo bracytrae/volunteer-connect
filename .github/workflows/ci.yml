@@ -1,31 +1,96 @@
-
-name: VolunteerConnect CI
+name: VolunteerConnect CI/CD
 
 on:
   push:
-    branches:
-      - main
-      - feature/**
   pull_request:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: volunteer
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: volunteerconnect
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U volunteer -d volunteerconnect"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run automated tests
+      - run: npm ci
+      - name: Run automated API tests
         run: npm run test:ci
+      - name: Verify actual PostgreSQL integration
+        run: node scripts/check-postgres.cjs
+        env:
+          DATABASE_URL: postgres://volunteer:ci_only_password@127.0.0.1:5432/volunteerconnect
+      - name: Verify Docker image builds
+        run: docker build -t volunteerconnect:ci .
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: volunteerconnect-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate to Google Cloud using federation
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: recipe-sharing-app-cloud
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Build and push the tested container
+        run: |
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          IMAGE="us-central1-docker.pkg.dev/recipe-sharing-app-cloud/volunteerconnect/app:${GITHUB_SHA}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Apply repeatable database initialization
+        run: |
+          gcloud run jobs update volunteerconnect-migrate --image "$IMAGE" \
+            --project recipe-sharing-app-cloud --region us-central1 --quiet
+          gcloud run jobs execute volunteerconnect-migrate --wait \
+            --project recipe-sharing-app-cloud --region us-central1 --quiet
+      - name: Deploy a candidate without moving live traffic
+        run: |
+          gcloud run deploy volunteerconnect --image "$IMAGE" \
+            --no-traffic --tag "candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --project recipe-sharing-app-cloud --region us-central1 --quiet
+      - name: Verify candidate database-backed endpoints
+        run: |
+          TAG="candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          URL="$(gcloud run services describe volunteerconnect --project recipe-sharing-app-cloud --region us-central1 --format=json | jq -r --arg tag "$TAG" '.status.traffic[] | select(.tag == $tag) | .url')"
+          test -n "$URL"
+          node scripts/smoke.cjs "$URL"
+          echo "CANDIDATE_TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Promote the verified revision and remove the temporary tag
+        run: |
+          REVISION="$(gcloud run services describe volunteerconnect --project recipe-sharing-app-cloud --region us-central1 --format=json | jq -r --arg tag "$CANDIDATE_TAG" '.status.traffic[] | select(.tag == $tag) | .revisionName')"
+          gcloud run services update-traffic volunteerconnect --to-revisions "$REVISION=100" \
+            --remove-tags "$CANDIDATE_TAG" --project recipe-sharing-app-cloud --region us-central1 --quiet
+          URL="$(gcloud run services describe volunteerconnect --project recipe-sharing-app-cloud --region us-central1 --format='value(status.url)')"
+          node scripts/smoke.cjs "$URL"
+          echo "Verified deployment: $URL" >> "$GITHUB_STEP_SUMMARY"

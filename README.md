@@ -1,76 +1,82 @@
-# VolunteerConnect — Unit 12 MVP
+# VolunteerConnect
 
-VolunteerConnect is a web application that helps college students discover volunteer opportunities, register for events, and track service hours.
+VolunteerConnect helps college students discover volunteer opportunities, register for events, and track service hours. This educational application uses a **shared demo student** and sample events. Changes are visible to every visitor; use sample data only.
 
-## Current status (November 22, 2026)
+## Features
 
-**Implemented:** volunteer opportunity listings, event registration for one demo student, service-hour logging, and a dashboard showing registrations and total hours.
-
-**Verified locally:** Docker Compose ran the web application at `http://localhost:3000`; registration worked in the browser; all nine Jest/Supertest tests passed. The GitHub Actions CI workflow also completed successfully on the MVP feature branch.
-
-**Git workflow:** work was committed on `feature/mvp-core` and merged through [Pull Request #1](https://github.com/bracytrae/volunteer-connect/pull/1) into `main`.
-
-**Google Cloud Run:** manual deployment completed on November 22, 2026. [Deployed service](https://volunteerconnect-935566074245.us-central1.run.app) in `us-central1` (revision `volunteerconnect-00001-wvl`). The student reported a server error when viewing the deployed app, likely because no hosted PostgreSQL database was configured. See the [deployment record](docs/CLOUD_RUN_ATTEMPT.md).
-
-## Technology stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Node.js / Express |
-| Database | PostgreSQL |
-| Containerization | Docker / Docker Compose |
-| Automated testing | Jest / Supertest |
-| CI | GitHub Actions |
-| Cloud host | Google Cloud Run (deployed; data functionality unresolved) |
-| AI development support | ChatGPT; see [usage record](docs/AI_USAGE_LOG.md) |
+- Search by title, organization, description, location, or category; filter by category and date range.
+- View full event details, register, and cancel registrations.
+- Log service in quarter-hour increments; view registrations, recent activity, and total hours. Cancellation preserves completed hour logs.
+- Get interest-based recommendations using local TF-IDF and cosine similarity. Results explain matching words and exclude registered/past events. No generative AI API is called.
 
 ## Run locally
 
-Requires Docker Desktop. From the project root:
+Requires Docker Desktop:
 
-```bash
+```sh
 docker compose up --build
 ```
 
-Open http://localhost:3000. Docker Compose starts both the web app and local PostgreSQL service. Stop with `docker compose down`.
+Open http://localhost:3000. Compose starts Express and PostgreSQL 16. The schema and sample events initialize in a new database volume. Existing data survives application/container restarts. Stop with `docker compose down`; removing the database volume would remove local data.
 
-To run the automated API tests, install Node.js 20 or later and execute:
+Alternatively, use Node.js 22 with PostgreSQL. Configure `DATABASE_URL` or standard `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, and `PGPASSWORD` variables, then run:
 
-```bash
+```sh
 npm ci
-npm test
+node scripts/migrate.cjs
+npm start
 ```
 
-### Quick functional test
+Initialization creates missing tables and sample events without clearing existing data or duplicating sample events. Never commit real credentials.
 
-1. Browse opportunities.
-2. Register for an event.
-3. Check that it appears under registrations.
-4. Log 2.5 service hours for the event.
-5. Confirm the dashboard total persists after refresh.
+## Tests
 
-The nine automated tests use a mocked database, so they are not a substitute for the browser/database test.
+```sh
+npm ci
+npm run test:ci
+```
 
-## Git and CI evidence
+The 23 Jest/Supertest checks cover API behavior, validation, search parameters, cancellation, and recommendation ranking. CI also creates an isolated PostgreSQL database, checks real database integration, and builds Docker.
 
-- [Repository](https://github.com/bracytrae/volunteer-connect)
-- [Merged MVP feature pull request](https://github.com/bracytrae/volunteer-connect/pull/1)
-- [GitHub Actions runs](https://github.com/bracytrae/volunteer-connect/actions)
-- [CI workflow](.github/workflows/ci.yml)
-- [Cloud Run deployment](https://volunteerconnect-935566074245.us-central1.run.app)
-- [Sprint 1 progress record](docs/SPRINT1_PROGRESS.md)
-- [AI usage log](docs/AI_USAGE_LOG.md)
+For manual integration testing, use a **fresh disposable localhost database**:
 
-## Constraints and next steps
+```sh
+CI=true DATABASE_URL=postgres://USER:PASSWORD@127.0.0.1:5432/DISPOSABLE_DB node scripts/check-postgres.cjs
+```
 
-This is an educational MVP, not a production-ready website. It uses a predefined demo student rather than sign-in/authentication, seeded opportunities rather than an admin interface, and self-reported service hours. Advanced filters, registration cancellation, and AI-powered recommendations are planned for later work.
+This integration check creates sample registrations and hour logs. Never run it against the deployed database. It verifies repeatable initialization, filtering, details, recommendations, registration conflicts, hour totals, cancellation, and preserved hours.
 
-The Cloud Run container deployed successfully, but the user reports a server error. Cloud Run does not automatically deploy the local PostgreSQL container defined in `compose.yaml`. A cloud-hosted database and secure configuration would be required for data-dependent routes to work remotely. Never commit actual credentials to the repository.
+## Google Cloud
 
-## Agile project documentation
+- [Application URL](https://volunteerconnect-935566074245.us-central1.run.app)
+- Project `recipe-sharing-app-cloud`, region `us-central1`, service `volunteerconnect`.
+- Cloud SQL PostgreSQL instance `volunteerconnect-db`; password stored in Secret Manager.
+- Dedicated private Artifact Registry repository `volunteerconnect`.
+- Dedicated runtime and deployment identities, with keyless GitHub federation restricted to this repository's `main` branch.
 
-- [Jira VC Sprint board](https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2/backlog)
-- Confluence: add the verified publicly viewable space URL to your final course submission.
-- Sprint 1 (Unit 12): deliver and test core functionality; demonstrate feature-branch PR, Docker, CI, and cloud deployment attempt.
-- Sprint 2 (Unit 14): additional features and improvements.
+The workflow tests first, builds/pushes the image, runs the migration job, and deploys a candidate without moving traffic. Read-only checks verify database-backed endpoints before promoting the tested revision. See [deployment and verification record](docs/DEPLOYMENT.md) for actual results and operations.
+
+Cloud Run can scale to zero. **Cloud SQL has ongoing charges without app visitors.** Stopping it reduces compute charges but leaves storage/IP costs and disables database-backed features. See [Google pricing](https://cloud.google.com/sql/pricing).
+
+## API
+
+| Route | Purpose |
+|---|---|
+| `GET /api/health` | Process health |
+| `GET /api/ready` | Database readiness |
+| `GET /api/opportunities?q=&category=&from=&to=` | Search/filter events |
+| `GET /api/opportunities/:id` | Event details |
+| `GET /api/recommendations?interests=` | Up to three interest matches |
+| `POST /api/registrations` | Register with `{opportunityId}` |
+| `DELETE /api/registrations/:opportunityId` | Cancel a registration |
+| `POST /api/hours` | Log `{opportunityId, hours}` |
+| `GET /api/dashboard` | Registrations, activity, totals |
+
+## Evidence and limitations
+
+- [Pull request #3](https://github.com/bracytrae/volunteer-connect/pull/3)
+- [GitHub Actions](https://github.com/bracytrae/volunteer-connect/actions)
+- [Jira board](https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2)
+- [Sprint 2 notes](docs/SPRINT2_CICD.md) and [AI assistance log](docs/AI_USAGE_LOG.md)
+
+This class demonstration has no individual sign-in, data isolation, event capacity management, or independent verification of self-reported hours. Recommendations rank sample event content, without a trained generative model. A production release would require individual accounts and authorization.

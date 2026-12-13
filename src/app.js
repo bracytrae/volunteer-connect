@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const db = require('./db');
+const { recommend } = require('./recommendations');
 
 const app = express();
 const DEMO_STUDENT_ID = 1; // MVP only; replace with authenticated users later.
@@ -13,8 +14,20 @@ const handle = (fn) => (req, res, next) => Promise.resolve(fn(req, res)).catch(n
 const validId = (value) => Number.isSafeInteger(value) && value > 0;
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', app: 'VolunteerConnect' }));
+app.get('/api/ready', handle(async (_req, res) => {
+  await db.query('SELECT 1 FROM students WHERE id = $1', [DEMO_STUDENT_ID]);
+  res.json({ status: 'ready' });
+}));
 
-app.get('/api/opportunities', handle(async (_req, res) => {
+app.get('/api/opportunities', handle(async (req, res) => {
+  const { q = '', category = '', from = '', to = '' } = req.query;
+  const validDate = (v) => !v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && Number(v.slice(0, 4)) > 0 &&
+    !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v);
+  if ([q, category, from, to].some(v => typeof v !== 'string') ||
+      q.length > 120 || category.length > 60 || !validDate(from) || !validDate(to) ||
+      (from && to && from > to)) {
+    return res.status(400).json({ error: 'Use valid search text, category, and date range.' });
+  }
   const { rows } = await db.query(`
     SELECT o.id, o.title, o.organization, o.description, o.location,
            o.event_date, o.category,
@@ -23,9 +36,35 @@ app.get('/api/opportunities', handle(async (_req, res) => {
              WHERE r.opportunity_id = o.id AND r.student_id = $1
            ) AS registered
     FROM opportunities o
+    WHERE ($2 = '' OR STRPOS(LOWER(CONCAT_WS(' ', o.title, o.organization, o.description, o.location, o.category)), LOWER($2)) > 0)
+      AND ($3 = '' OR LOWER(o.category) = LOWER($3))
+      AND ($4::date IS NULL OR o.event_date >= $4::date)
+      AND ($5::date IS NULL OR o.event_date <= $5::date)
     ORDER BY o.event_date ASC, o.id ASC
-  `, [DEMO_STUDENT_ID]);
+  `, [DEMO_STUDENT_ID, q.trim(), category, from || null, to || null]);
   res.json({ opportunities: rows });
+}));
+
+app.get('/api/opportunities/:id', handle(async (req, res) => {
+  const id = Number(req.params.id);
+  if (!validId(id)) return res.status(400).json({ error: 'A valid event ID is required.' });
+  const { rows } = await db.query(`SELECT o.*,
+    EXISTS (SELECT 1 FROM registrations r WHERE r.opportunity_id = o.id AND r.student_id = $1) AS registered
+    FROM opportunities o WHERE o.id = $2`, [DEMO_STUDENT_ID, id]);
+  if (!rows.length) return res.status(404).json({ error: 'Opportunity not found.' });
+  res.json({ opportunity: rows[0] });
+}));
+
+app.get('/api/recommendations', handle(async (req, res) => {
+  const interests = req.query.interests || '';
+  if (typeof interests !== 'string' || interests.length > 500) {
+    return res.status(400).json({ error: 'Enter up to 500 characters of interests.' });
+  }
+  const { rows } = await db.query(`SELECT o.* FROM opportunities o
+    WHERE o.event_date >= CURRENT_DATE AND NOT EXISTS (
+      SELECT 1 FROM registrations r WHERE r.opportunity_id = o.id AND r.student_id = $1
+    ) ORDER BY o.event_date, o.id`, [DEMO_STUDENT_ID]);
+  res.json({ method: 'Content-based TF-IDF similarity', recommendations: recommend(rows, interests) });
 }));
 
 app.post('/api/registrations', handle(async (req, res) => {
@@ -49,6 +88,15 @@ app.post('/api/registrations', handle(async (req, res) => {
     return res.status(409).json({ error: 'You are already registered for this event.' });
   }
   res.status(201).json({ registration: result.rows[0] });
+}));
+
+app.delete('/api/registrations/:opportunityId', handle(async (req, res) => {
+  const id = Number(req.params.opportunityId);
+  if (!validId(id)) return res.status(400).json({ error: 'A valid event ID is required.' });
+  const { rows } = await db.query(`DELETE FROM registrations
+    WHERE student_id = $1 AND opportunity_id = $2 RETURNING id`, [DEMO_STUDENT_ID, id]);
+  if (!rows.length) return res.status(404).json({ error: 'Registration not found.' });
+  res.json({ cancelled: true });
 }));
 
 app.get('/api/dashboard', handle(async (_req, res) => {
