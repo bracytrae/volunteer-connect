@@ -1,3 +1,5 @@
+// AI-assisted by Codex: API validation, search/details, tracker cancellation and recommendation routes.
+// Behavior is checked by Jest/Supertest and scripts/check-postgres.cjs; see docs/AI_USAGE_LOG.md.
 const express = require('express');
 const path = require('path');
 const db = require('./db');

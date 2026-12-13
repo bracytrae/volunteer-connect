@@ -1,3 +1,4 @@
+// AI-assisted by Codex: TF-IDF/cosine ranking, with ranking and exclusion checks in the test suite.
 // A small, local content-based recommender. No external model or personal data transfer.
 const stopWords = new Set(['a', 'an', 'and', 'at', 'for', 'i', 'in', 'of', 'the', 'to', 'with', 'want', 'like']);
 const tokens = text => String(text).toLowerCase().match(/[a-z]{3,}/g)?.filter(t => !stopWords.has(t)) || [];

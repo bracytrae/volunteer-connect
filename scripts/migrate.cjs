@@ -1,3 +1,4 @@
+// AI-assisted by Codex: repeatable schema/catalog initialization with transaction and advisory lock.
 // Non-destructive, repeatable schema initialization; run as a deployment job.
 const { Client } = require('pg');
 const fs = require('node:fs');
@@ -6,7 +7,8 @@ require('dotenv').config();
 const { seedCatalog } = require('./seed-catalog.cjs');
 
 async function main() {
-  const client = new Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 10000 });
+  // Prefer a direct endpoint for migrations; the web application may use a pooled endpoint.
+  const client = new Client({ connectionString: process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL, connectionTimeoutMillis: 30000 });
   await client.connect();
   try {
     await client.query('BEGIN');

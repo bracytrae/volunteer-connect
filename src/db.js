@@ -1,9 +1,11 @@
+// AI-assisted by Codex: PostgreSQL pool configuration; verified through real database integration checks.
 const { Pool } = require('pg');
 require('dotenv').config();
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  connectionTimeoutMillis: 5000,
+  // A scale-to-zero hosted database may need time to wake before accepting a connection.
+  connectionTimeoutMillis: 15000,
   max: 5,
   idleTimeoutMillis: 30000,
 });

@@ -1,3 +1,4 @@
+// AI-assisted by Codex: official-source catalog upsert; preserves existing registrations and hour logs.
 const catalog = require('../db/real-opportunities.json');
 
 async function seedCatalog(connection) {

@@ -8,7 +8,7 @@ Test every push and pull request with Jest/Supertest, a disposable PostgreSQL 16
 
 | Story | Implementation evidence |
 |---|---|
-| VC-37 Automated Testing | 23 API/unit checks; actual PostgreSQL integration for schema, search, details, registration, cancellation, recommendations, and service-hour totals |
+| VC-37 Automated Testing | 26 API/unit checks after PR #4; actual PostgreSQL integration for schema, search, details, registration, cancellation, recommendations, and service-hour totals |
 | VC-38 Continuous Integration | GitHub Actions installs locked dependencies, tests, checks PostgreSQL, and builds the container |
 | VC-39 Continuous Deployment | Build/push commit-tagged image; run migration job; deploy candidate with no traffic; smoke-test; promote exact verified revision |
 | VC-40 Cloud Database | Cloud SQL PostgreSQL 16, authenticated Unix socket, Secret Manager password, persistent schema and data |
@@ -38,3 +38,9 @@ The runtime has Cloud SQL Client and access to the specific password secret. The
 - A paused Cloud SQL instance saves compute costs but makes app data routes unavailable. Storage/IP charges can remain.
 - This remains a shared educational demo without sign-in. Recommendations use TF-IDF similarity, without an external generative model.
 - Actual development time, course reflection, and any Confluence submission should be recorded by the developer; they have not been fabricated.
+
+## Final requirement reconciliation
+
+The course requests the Jira sprint name `Sprint 2: Production Ready`, acceptance criteria and estimated story points. Verify those fields in Jira; source-code evidence alone does not prove the planning record is complete. PR #3 merged and automatic main deployment run 49063768494 succeeded. The current Cloud SQL instance was later stopped for cost control; see the deployment record for the replacement status.
+
+The developer reports that mapping out the software development plan was challenging. Smaller stories with explicit acceptance criteria are the proposed next improvement. Actual time is unconfirmed and must not be fabricated. A final Jira/Confluence review and public-access check remain required.
