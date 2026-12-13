@@ -8,14 +8,14 @@ Help students discover real programs, assess them and track completed service, w
 
 | Story | Acceptance criteria | Suggested points | Evidence / status |
 |---|---|---:|---|
-| Discover suitable programs | Search title/organization/description/location/category; combine category/date filters; reject invalid dates | 3 | Implemented in PR #3; API and PostgreSQL checks |
-| Assess a program before saving | Open full details; show real schedule/location and official source; do not invent shifts | 3 | PR #3 details; PR #4 real source/schedule metadata |
-| Match programs to interests | Rank eligible programs with TF-IDF/cosine similarity; explain matched terms; exclude already saved programs | 5 | PR #3; ranking/API/integration/browser checks |
-| Maintain an accurate service tracker | Save/remove interests; log quarter-hour service; removal preserves completed logs and total hours | 3 | PR #3; persistence and cancellation checks |
+| Discover suitable programs | Search title/organization/description/location/category; combine category/date filters; reject invalid dates | 3 | VC-10/11/12 Done; existing Sprint 1 membership retained with explicit later-enhancement history |
+| Assess a program before saving | Open full details; show real schedule/location and official source; do not invent shifts | 3 | VC-33/34/35 Done; PR #3 details and PR #4 source/schedule metadata |
+| Match programs to interests | Rank eligible programs with TF-IDF/cosine similarity; explain matched terms; exclude already saved programs | 5 | VC-25/26/27 Done for the explicitly scoped interest-matching release; personal schedule inference is deferred |
+| Maintain an accurate service tracker | Save/remove interests; log quarter-hour service; removal preserves completed logs and total hours | 3 | VC-19/20/21 Done; persistence and cancellation checks |
 | Replace sample discovery with real opportunities | Publish 12 unique official-source programs; distinguish official sign-up from saving; preserve historical sample logs | 3 | PR #4 and automatic run 49065508692 |
-| Reduce database hosting costs and finish submission | Restore/verify Neon data; verify cloud workflow and deployment; reconcile README/AI/architecture; verify public planning links | 5 | In progress; Neon migration and final documentation branch |
+| Reduce database hosting costs and finish submission | Restore/verify Neon data; verify cloud workflow and deployment; reconcile README/AI/architecture; verify public planning links | 5 | PR #5 merged/deployed; Neon/backup/approved SQL cleanup verified; Jira public-view and actual-time gaps remain |
 
-Story points above are planning estimates, not elapsed hours or a claim that Jira already contains them.
+The existing sprint is named `Sprint 3: Feature Implementation`. The implemented story descriptions now contain complexity estimates recorded during final reconciliation. They are not elapsed hours or a claim that estimates/date records existed before implementation. Its original execution dates were not fabricated or backfilled.
 
 ## Review
 
@@ -30,4 +30,4 @@ The enhancements go beyond the original browse/register/log-hours MVP. PR #3 int
 
 ## Remaining completion evidence
 
-Record the final PR, automatic deployment run, verified Neon revision, browser acceptance results, Jira issue keys, Confluence space URL and unauthenticated public-access check after they occur. Keep database cleanup separate from reversible app migration until exact cleanup approval.
+PR #5's main run 49068723205 and public checks verified revision volunteerconnect-00011-zay and persistence. The [Confluence space](https://bracytrae.atlassian.net/wiki/spaces/VC/overview) and [final report](https://bracytrae.atlassian.net/wiki/spaces/VC/pages/2850817/Final+Project+Sprint+Reviews+Architecture+and+Deployment) are published with verified anonymous View only access. Cloud SQL cleanup was explicitly approved and completed. Jira's team-managed project cannot permit anonymous visitors; actual hours are unconfirmed. Neither gap is represented as resolved.

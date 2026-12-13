@@ -1,6 +1,6 @@
 # VolunteerConnect — development decisions and sprint evidence
 
-Prepared repository source for Confluence. This file does not establish that a Confluence page or public space has been published.
+Repository source and summary of the [published final Confluence report](https://bracytrae.atlassian.net/wiki/spaces/VC/pages/2850817/Final+Project+Sprint+Reviews+Architecture+and+Deployment). The [VolunteerConnect space](https://bracytrae.atlassian.net/wiki/spaces/VC/overview) and report have verified anonymous View only access; the [alternate public report link](https://bracytrae.atlassian.net/wiki/external/NDY5YzcyMzczODMyNDVmZmIzYWU2Y2MzMzYwNjZhOGQ) is also enabled. Public sharing was explicitly approved by the developer.
 
 ## Product and architecture
 
@@ -27,7 +27,7 @@ Review: local workflow and containerization were established. Retrospective engi
 
 ## Sprint 2 — Production Ready
 
-Jira stories VC-37–41 cover testing, CI, deployment, cloud database and documentation, with two prepared subtasks per story. Actual statuses, estimates and exact sprint name need account verification.
+Jira stories VC-37–41 cover testing, CI, deployment, cloud database and documentation, with two subtasks per story. All five stories and ten subtasks are Done. The sprint was renamed `Sprint 2: Production Ready` and closed after the published review/retrospective. Descriptions contain actual evidence and complexity estimates explicitly recorded during final reconciliation.
 
 Every push/PR runs API tests, real PostgreSQL integration and a Docker build. Tested main code builds/pushes an image, runs additive initialization, deploys a candidate with no traffic, checks endpoints and promotes the tested revision. Manual traffic rollback is documented; it cannot reverse committed database changes.
 
@@ -37,7 +37,7 @@ Review evidence: PR #3 and automatic run 49063768494 succeeded. Retrospective ob
 
 Enhancements include search/category/date filters, details, TF-IDF recommendations, removal preserving hours and 12 real official-source programs. PR #4 and automatic run 49065508692 verified the catalog rollout. The Neon migration restored the local assignment dataset, compared all four tables' contents and verified public browser/API workflows. See [Sprint 3](SPRINT3_FEATURES.md).
 
-Review evidence: revision volunteerconnect-00009-bem and migration execution volunteerconnect-migrate-wm97t passed. Save, demonstration hours, removal and refresh preserved completed logs. A portable backup restored in upstream PostgreSQL 16 and matched live content checksums. PR #5 adds hosted-database timeouts/direct-endpoint support and final documentation; its automatic main rollout remains pending until merge.
+Review evidence: migration execution volunteerconnect-migrate-wm97t and initial Neon candidate checks passed. Save, demonstration hours, removal and refresh preserved completed logs. A portable backup restored in upstream PostgreSQL 16 and matched live content checksums. PR #5 merged; automatic main run 49068723205 deployed revision volunteerconnect-00011-zay successfully. Public API checks confirmed 12 real programs and preserved 2.75 demonstration hours across rollout. Jira VC-10/19/25/28/33 and their implemented subtasks, remaining original MVP subtasks and feature epics are reconciled Done. The recommendation story explicitly narrows its release scope to local interest matching; personal schedule inference is deferred.
 
 Developer-reported challenge: “mapping out my plan for developing the software.” Proposed improvement: split plans into smaller stories with acceptance criteria, then verify one complete workflow at a time. This is a final-review reflection, not a fabricated earlier meeting. Actual hours are unconfirmed; do not derive hours from commit dates or invent time entries.
 
@@ -50,8 +50,11 @@ ChatGPT assisted the MVP scaffold/tests. Codex assisted APIs, ranking, catalog s
 - GitHub: https://github.com/bracytrae/volunteer-connect
 - Google Cloud: https://volunteerconnect-935566074245.us-central1.run.app
 - Jira: https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2
-- Confluence: obtain actual space URL after account access
+- Confluence space: https://bracytrae.atlassian.net/wiki/spaces/VC/overview
+- Final report: https://bracytrae.atlassian.net/wiki/spaces/VC/pages/2850817/Final+Project+Sprint+Reviews+Architecture+and+Deployment
 
-Anonymous Jira access currently redirects to sign-in. Atlassian Free does not support anonymous access; verify the actual plan/settings. Do not buy an upgrade or begin a trial without authorization. If public access cannot be enabled at no charge, obtain instructor guidance on authenticated instructor access or exported evidence; that alternative is not already approved as rubric compliant.
+Anonymous Jira access requires sign-in because VC is team-managed: [this project type does not support anonymous access](https://support.atlassian.com/jira-software-cloud/docs/next-gen-permissions/). Its access settings were preserved. Instructor guidance is needed on authenticated access or a separately planned migration; neither an exception nor an eligible paid plan is assumed.
+
+Confluence public access is verified: anonymous users have View only, public user-profile access stays off, and an unauthenticated documented API call returned only VC and retrieved the full report. No new paid plan was selected. Actual hours remain unconfirmed and original missing sprint dates were not fabricated. Those grading gaps remain explicit.
 
 Use [the final checklist](FINAL_SUBMISSION.md) to track outstanding verification. Check all four submission links before submitting.

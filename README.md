@@ -4,7 +4,7 @@ VolunteerConnect helps college students discover real volunteer programs, save o
 
 ## Current deployment status
 
-The [Google Cloud application](https://volunteerconnect-935566074245.us-central1.run.app) now uses **Neon Free PostgreSQL**. Revision `volunteerconnect-00009-bem` passed API and browser checks on December 12, 2026. Search, recommendations, saving, hour logging, removal and refresh persistence work online. The old Cloud SQL instance was deleted with explicit approval; project-level checks found no retained/final backups. Final branch rollout evidence is available in [GitHub Actions](https://github.com/bracytrae/volunteer-connect/actions), with remaining coursework checks in the [submission checklist](docs/FINAL_SUBMISSION.md).
+The [Google Cloud application](https://volunteerconnect-935566074245.us-central1.run.app) uses **Neon Free PostgreSQL**. [PR #5](https://github.com/bracytrae/volunteer-connect/pull/5) triggered [successful automatic deployment 49068723205](https://github.com/bracytrae/volunteer-connect/actions/runs/49068723205); revision `volunteerconnect-00011-zay` passed public checks on December 12, 2026. Search, recommendations, saving, hour logging, removal and refresh persistence work online, including after Neon wakes from idle. The old Cloud SQL instance was deleted with explicit approval; project-level checks found no retained/final backups. Later documentation rollouts appear in [GitHub Actions](https://github.com/bracytrae/volunteer-connect/actions).
 
 ## Technology and architecture
 
@@ -112,11 +112,16 @@ Examples of iteration include supplementing mocked queries with real PostgreSQL 
 
 - [Pull request #3](https://github.com/bracytrae/volunteer-connect/pull/3)
 - [Pull request #4: real opportunities](https://github.com/bracytrae/volunteer-connect/pull/4)
+- [Pull request #5: Neon and final technical documentation](https://github.com/bracytrae/volunteer-connect/pull/5)
 - [GitHub Actions](https://github.com/bracytrae/volunteer-connect/actions)
 - [Jira board](https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2)
 - [Sprint 2 notes](docs/SPRINT2_CICD.md) and [AI assistance log](docs/AI_USAGE_LOG.md)
 - [Sprint 3 feature review and retrospective](docs/SPRINT3_FEATURES.md)
-- [Prepared Confluence project documentation](docs/CONFLUENCE_PROJECT.md) (publishing/access verification still required)
+- [Public Confluence space](https://bracytrae.atlassian.net/wiki/spaces/VC/overview) and [published final project report](https://bracytrae.atlassian.net/wiki/spaces/VC/pages/2850817/Final+Project+Sprint+Reviews+Architecture+and+Deployment)
+- [Direct public report link](https://bracytrae.atlassian.net/wiki/external/NDY5YzcyMzczODMyNDVmZmIzYWU2Y2MzMzYwNjZhOGQ)
+- [Confluence documentation source](docs/CONFLUENCE_PROJECT.md)
 - [Final project evidence checklist](docs/FINAL_SUBMISSION.md)
 
 This class demonstration has no individual sign-in, data isolation, event capacity management, or independent verification of self-reported hours. Recommendations rank the real catalog's text. A production release would require individual accounts and authorization.
+
+Jira's existing VC project is **team-managed**. Its Open setting permits signed-in site users, and [Atlassian does not support anonymous viewing for this project type](https://support.atlassian.com/jira-software-cloud/docs/next-gen-permissions/). The strict public-Jira submission item therefore needs instructor guidance or a separately planned project migration on an eligible plan; no paid upgrade or migration was performed. Confluence anonymous access was explicitly approved and verified with the **View only** role; an unauthenticated API check returned only the VC space and retrieved the report. Actual development hours remain unconfirmed and have not been fabricated. See the final checklist for these remaining grading gaps.

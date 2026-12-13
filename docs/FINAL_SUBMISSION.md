@@ -1,23 +1,25 @@
 # Final project evidence and remaining checks
 
-This checklist maps the supplied 200-point rubric to evidence. It records verified work, not a predicted grade. Last reviewed December 12, 2026: the live app uses verified Neon Free PostgreSQL; final PR deployment and external documentation remain in progress.
+This checklist maps the supplied 200-point rubric to evidence. It records verified work, not a predicted grade. Last reviewed December 12, 2026: implementation, Neon migration, automatic deployment, Jira reconciliation and public Confluence documentation are verified. **Anonymous Jira viewing and actual time tracking remain unresolved.**
 
 | Component | Points | Evidence | Remaining verification |
 |---|---:|---|---|
 | Application | 50 | Browse/save opportunities, log hours/dashboard; enhancements include search/category/date filtering, details/official links, TF-IDF recommendations, and removal preserving completed hours | Full workflow verified with Neon; retain final deployment evidence |
-| CI/CD | 30 | `.github/workflows/ci.yml`: push/PR tests, PostgreSQL integration, Docker build, tested main-only rollout, candidate smoke checks | Verify automatic main deployment after the database migration |
+| CI/CD | 30 | `.github/workflows/ci.yml`: push/PR tests, PostgreSQL integration, Docker build, tested main-only rollout, candidate smoke checks; PR #5 main run 49068723205 succeeded | Check the latest run when submitting |
 | Containerization | 20 | Root Dockerfile; Compose app/PostgreSQL; non-root runtime; environment configuration; README commands; final Linux image and standalone `docker run` checks passed | No Windows/Linux desktop workflow is claimed as separately tested |
-| Cloud | 25 | Existing Google Cloud Run URL; two previous successful automatic main deployments; Neon candidate/job/public API/browser verification | Verify final automatic rollout and idle wake-up; retain scale-to-zero configuration |
-| Git workflow | 25 | Feature branches, descriptive commits, merged PRs #1, #3 and #4; CI checks | Review final changes in a PR; link actual review and automatic deployment evidence |
-| Project management | 25 | Jira project VC; Sprint 2 stories VC-37–41 and two subtasks each were prepared | Verify all three sprints, estimates/acceptance criteria, actual statuses/time, retrospectives and Confluence decisions; verify public viewing |
-| Documentation | 25 | README setup/stack/architecture, AI examples, assisted-code comments, AI log, deployment operations | Reconcile final hosting status and add verified Jira/Confluence submission URLs |
+| Cloud | 25 | Google Cloud Run URL; verified Neon rollout, public APIs/browser workflows, idle suspension/wake-up and persistence | Database is Free; other cloud usage may cost beyond allowances |
+| Git workflow | 25 | Feature branches, descriptive commits, merged PRs #1, #3, #4 and #5; CI and documented AI-assisted diff review | No independent peer approval is asserted |
+| Project management | 25 | Three named sprint records with goals/reviews/retrospectives; implemented stories/subtasks/epics reconciled; Sprint 2 closed; Confluence published | Jira anonymous access unsupported for this project type; actual hours and missing original sprint execution dates cannot be fabricated |
+| Documentation | 25 | README setup/stack/architecture, specific AI examples, source attribution, AI log, rollback/runbook and public Confluence decisions | Submit with the access/time gaps disclosed; obtain instructor guidance |
 
 ## Submission links
 
 - Repository: https://github.com/bracytrae/volunteer-connect
 - Application: https://volunteerconnect-935566074245.us-central1.run.app
-- Jira: https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2 (anonymous check redirects to sign-in; public-view requirement is not met yet)
-- Confluence: space URL and public viewing not yet verified
+- Jira: https://bracytrae.atlassian.net/jira/software/projects/VC/boards/2 (**requires Jira site access; strict public-view requirement not met**)
+- Public Confluence space: https://bracytrae.atlassian.net/wiki/spaces/VC/overview
+- Published final report: https://bracytrae.atlassian.net/wiki/spaces/VC/pages/2850817/Final+Project+Sprint+Reviews+Architecture+and+Deployment
+- Alternate public report link: https://bracytrae.atlassian.net/wiki/external/NDY5YzcyMzczODMyNDVmZmIzYWU2Y2MzMzYwNjZhOGQ
 
 ## Existing implementation and deployment evidence
 
@@ -26,6 +28,8 @@ This checklist maps the supplied 200-point rubric to evidence. It records verifi
 - Successful automatic main deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49063768494
 - Official-source catalog: https://github.com/bracytrae/volunteer-connect/pull/4
 - Successful catalog automatic deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49065508692
+- Neon/documentation implementation: https://github.com/bracytrae/volunteer-connect/pull/5
+- Successful Neon automatic main deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49068723205
 
 The app now uses Neon, and the former Cloud SQL instance was deleted with explicit approval. Project-level checks found no remaining SQL instances or retained/final backups. Neither supplied technical resource requires Cloud SQL specifically. A fresh portable backup was restored in local PostgreSQL and compared with live Neon across all four tables. It contains the assignment dataset and two demonstration hour logs, not an exact snapshot of the retired Cloud SQL copy.
 
@@ -35,18 +39,27 @@ The app now uses Neon, and the former Cloud SQL instance was deleted with explic
 - [x] Save an opportunity, record demonstration hours, remove the saved item and confirm completed hours remain after refresh.
 - [x] Request recommendations and verify results/explanations.
 - [x] Verify recent API/unit, real PostgreSQL integration and Docker checks.
-- [ ] Merge reviewed final PR; verify its automatic deployment and public endpoints.
-- [ ] Verify data persists across the deployment.
-- [ ] Verify Neon remains on Free and can suspend while idle; document quota/cold-start limits.
+- [x] Merge reviewed final implementation PR; verify automatic deployment and public endpoints.
+- [x] Verify data persists across the deployment.
+- [x] Verify Neon remains on Free and can suspend while idle; document quota/cold-start limits.
 - [x] Resolve paid Cloud SQL storage and backup retention after exact cleanup approval.
-- [ ] Verify Jira's Sprint 2 name is `Sprint 2: Production Ready`, with story points and acceptance criteria.
-- [ ] Verify Jira records all three sprints, actual completed work and actual time.
-- [ ] Record reviews and retrospectives for all three sprints without inventing developer reflections.
-- [ ] Publish development decisions and evidence in Confluence; obtain its space URL.
-- [ ] Open Jira and Confluence URLs without authentication to confirm public viewing.
-- [ ] Update final README status and submit all four verified URLs.
+- [x] Verify Jira's Sprint 2 name is `Sprint 2: Production Ready`, with complexity estimates and acceptance criteria in story descriptions.
+- [x] Reconcile implemented work against all three named sprint records and actual code/verification evidence.
+- [ ] Supply actual development-time records; original missing sprint execution dates remain unconfirmed.
+- [x] Record reviews and retrospectives for all three sprints without inventing developer reflections.
+- [x] Publish development decisions and evidence in Confluence; obtain its space URL.
+- [x] Explicitly approve and verify anonymous Confluence View only access.
+- [ ] Resolve the strict anonymous Jira viewing requirement with the instructor.
+- [x] Update final README status and submission links.
+- [ ] Submit after the instructor resolves the remaining access/time requirements.
 
-The unauthenticated Jira check currently requires sign-in. Atlassian's Free plans do not support anonymous access, so the account's actual plan/access settings need review. Do not start a paid upgrade or trial to satisfy public viewing without the developer's instruction. If the account is on Free, obtain instructor guidance on authenticated instructor access or exported evidence. See [Atlassian's Cloud licensing restrictions](https://www.atlassian.com/licensing/cloud).
+## Access and historical-record limitations
+
+Jira's UI identifies VC as a **team-managed software project**. Open/Limited/Private access levels apply to signed-in site users, and [Atlassian does not permit anonymous access for team-managed projects](https://support.atlassian.com/jira-software-cloud/docs/next-gen-permissions/). Its access setting was preserved; no paid upgrade or project migration was performed. Ask the instructor whether authenticated Jira access alongside the public Confluence evidence is acceptable. A company-managed migration, if required, needs separate planning on an eligible plan; it is not claimed complete or cost-free.
+
+The developer explicitly approved public read-only Confluence viewing. VC anonymous users have the special **View only** role; public profile viewing remains off. A documented API request with **no credentials or cookies** returned only the VC space and retrieved the full report with the real sprint/deployment evidence. Other spaces were not exposed. HTTP 200 responses from the generic web app shell alone were not treated as proof of public access. No paid plan change was made; future availability depends on the account's existing plan.
+
+Jira's actual implementation records are reconciled, including original MVP subtasks left To Do under Done parents and the three feature epics. Unassessed placeholder tasks such as VC-3 and VC-36 were not claimed complete. Sprint 2 closed with five completed stories and ten completed subtasks. Original missing execution dates for the other existing sprint plans were not backdated, and unknown elapsed hours were not invented. These limitations must remain visible to the instructor.
 
 ## Backup recovery
 
