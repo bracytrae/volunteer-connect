@@ -2,10 +2,11 @@
 
 ## Current operating status — December 12, 2026
 
-PR #3 and PR #4 were merged and automatically deployed successfully:
+PR #3, PR #4 and PR #5 were merged and automatically deployed successfully:
 
 - [Main run 49063768494](https://github.com/bracytrae/volunteer-connect/actions/runs/49063768494), merge `5bf2b437db7acf1f78c3f87b553cd668b2fcf380`.
 - [Main run 49065508692](https://github.com/bracytrae/volunteer-connect/actions/runs/49065508692), merge `a955fdba8d879f408362338ba3f439caaadd2698`; revision `volunteerconnect-00007-niz` served 12 real listings with official links.
+- [Main run 49068723205](https://github.com/bracytrae/volunteer-connect/actions/runs/49068723205), PR #5 merge `fd34f1781f336ef2c458ca4a5fb64cf9261c6c7c`; revision `volunteerconnect-00011-zay` served 100% traffic with the Neon secret configuration and no Cloud SQL binding. Final public checks passed; 12 sourced programs, 2.75 demonstration hours and zero saved items persisted across automatic rollout.
 
 The developer subsequently requested stopping `volunteerconnect-db` and moving to a free database. The live app now works with Neon; Cloud SQL is no longer a dependency. After verified backup/restore and explicit deletion approval, the old instance was deleted. Operation `d9df5504-79c8-4b8c-860c-1fca00000032` completed successfully. The project instance list and retained/final backup list are empty. No final paid backup was created, and backup retention on deletion was disabled.
 
@@ -19,7 +20,8 @@ The developer subsequently requested stopping `volunteerconnect-db` and moving t
 - Cloud migration execution `volunteerconnect-migrate-wm97t` succeeded against Neon.
 - Candidate `volunteerconnect-00009-bem` passed read-only smoke checks before receiving 100% traffic. The public URL passed again after promotion.
 - Browser checks verified 12 listings, Research filtering, matching recommendations, full Zooniverse details/source link, saving, a demonstration 0.25-hour entry, removal and refresh. The completed log survived removal and total hours remained 2.75.
-- Final branch tests: 26 Jest/Supertest checks and fresh PostgreSQL integration passed; Linux amd64 image `volunteerconnect:neon-final` built. Final automatic deployment evidence must be recorded after the final PR merges.
+- Final branch tests: 26 Jest/Supertest checks and fresh PostgreSQL integration passed; Linux amd64 image `volunteerconnect:neon-final` built and standalone container checks passed. PR #5's automatic main deployment succeeded as recorded above.
+- Neon was observed idle/suspended, and public endpoint checks passed after wake-up and after the old SQL instance was deleted.
 
 The old Cloud SQL copy contained different historical demonstration data (including the earlier 0.25-hour cloud test). The user explicitly approved discarding its cloud-only demo history after the working Neon replacement and portable backup were verified. The old instance has been deleted. The restored local database and new Neon backup preserve the assignment dataset, not an assertion that every old Cloud SQL row was copied.
 
