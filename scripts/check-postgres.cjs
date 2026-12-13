@@ -8,17 +8,21 @@ if (process.env.CI !== 'true' || !process.env.DATABASE_URL || new URL(process.en
 const request = require('supertest');
 const db = require('../src/db');
 const app = require('../src/app');
+const { seedCatalog, catalog } = require('./seed-catalog.cjs');
 
 async function main() {
   await db.query(fs.readFileSync(path.join(__dirname, '../db/init.sql'), 'utf8'));
+  await seedCatalog(db);
   await db.query(fs.readFileSync(path.join(__dirname, '../db/init.sql'), 'utf8'));
+  await seedCatalog(db);
   const list = await request(app).get('/api/opportunities').expect(200);
-  assert.equal(list.body.opportunities.length, 4, 'Repeat initialization must not duplicate seed events.');
+  assert.equal(list.body.opportunities.length, catalog.length, 'Repeat initialization must not duplicate real listings.');
+  assert.ok(list.body.opportunities.every(o => o.source_url.startsWith('https://') && o.event_date === null));
   await request(app).get('/api/ready').expect(200);
-  const filtered = await request(app).get('/api/opportunities?category=Education&q=tutoring').expect(200);
+  const filtered = await request(app).get('/api/opportunities?category=Education&q=literacy').expect(200);
   assert.equal(filtered.body.opportunities.length, 1);
   const dated = await request(app).get('/api/opportunities?from=2099-01-01').expect(200);
-  assert.equal(dated.body.opportunities.length, 0);
+  assert.equal(dated.body.opportunities.length, catalog.length, 'Ongoing programs must not receive fabricated dates or disappear from date searches.');
   const suggested = await request(app).get('/api/recommendations?interests=education').expect(200);
   assert.equal(suggested.body.recommendations[0].category, 'Education');
   const id = list.body.opportunities[0].id;

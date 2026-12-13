@@ -11,7 +11,7 @@
   <header class="site-header">
     <div class="shell header-content">
       <a href="/" class="brand" aria-label="VolunteerConnect home"><span class="brand-icon">V</span>VolunteerConnect</a>
-      <span class="demo-badge">Shared student demo</span>
+      <span class="demo-badge">Real listings · Shared tracker</span>
     </div>
   </header>
 
@@ -19,21 +19,21 @@
     <section class="hero">
       <p class="eyebrow">VOLUNTEER. CONNECT. GROW.</p>
       <h1>Make an impact,<br /><span>one opportunity at a time.</span></h1>
-      <p>Find meaningful volunteer experiences, sign up in a click, and keep track of your service.</p>
+      <p>Find real volunteer programs, view the organization's current openings, and keep track of your service.</p>
       <a class="primary-link" href="#opportunities">Explore opportunities ↓</a>
     </section>
 
     <section class="dashboard" aria-labelledby="dashboard-title">
       <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2 id="dashboard-title">Student dashboard</h2></div><span id="student-name" class="small-tag">Demo Student</span></div>
       <div class="stats-grid">
-        <div class="stat-card"><span>Registered events</span><strong id="registered-count">—</strong><small>Opportunities you've signed up for</small></div>
+        <div class="stat-card"><span>Saved opportunities</span><strong id="registered-count">—</strong><small>Saved here for tracking; apply with the organization</small></div>
         <div class="stat-card accent"><span>Service hours logged</span><strong id="total-hours">—</strong><small>Hours toward your impact</small></div>
       </div>
       <div class="dashboard-grid">
-        <div class="panel"><h3>My registrations</h3><div id="registrations-list" class="stack"><p class="muted">Loading...</p></div></div>
-        <div class="panel"><h3>Log volunteer hours</h3><p class="muted panel-description">For this MVP, log hours against an event you've registered for.</p>
+        <div class="panel"><h3>Saved opportunities</h3><p class="muted">Saving here does not reserve a place. Complete sign-up on the organization's website.</p><div id="registrations-list" class="stack"><p class="muted">Loading...</p></div></div>
+        <div class="panel"><h3>Log volunteer hours</h3><p class="muted panel-description">Record hours you've completed for a saved opportunity.</p>
           <form id="hours-form">
-            <label for="hours-event">Registered event</label><select id="hours-event" required><option value="">Select an event</option></select>
+            <label for="hours-event">Saved opportunity</label><select id="hours-event" required><option value="">Select an opportunity</option></select>
             <label for="hours-amount">Hours completed</label><input id="hours-amount" type="number" min="0.25" max="24" step="0.25" placeholder="e.g. 2.5" required />
             <button type="submit" class="primary-button">Save hours</button>
           </form>
@@ -44,7 +44,7 @@
 
     <section class="recommendations" aria-labelledby="recommendations-title">
       <div class="section-heading"><div><p class="eyebrow">YOUR NEXT CONNECTION</p><h2 id="recommendations-title">Recommended for you</h2></div></div>
-      <p class="muted">Tell us what matters to you. Our content-based recommender matches your interests with upcoming events you haven't registered for.</p>
+      <p class="muted">Tell us what matters to you. Match your interests with real programs you haven't saved yet.</p>
       <form id="interests-form" class="interests-form">
         <label for="interests">Your interests</label>
         <input id="interests" maxlength="500" placeholder="e.g. education, tutoring, environment, parks" />
@@ -56,6 +56,7 @@
 
     <section id="opportunities" class="opportunities" aria-labelledby="opportunities-title">
       <div class="section-heading"><div><p class="eyebrow">FIND YOUR PURPOSE</p><h2 id="opportunities-title">Volunteer opportunities</h2></div></div>
+      <p class="muted">Real programs from official organization pages, checked December 12, 2026. Choose a shift and confirm availability with the organization. Ongoing programs stay visible in date searches.</p>
       <label class="search-label" for="search">Search opportunities</label>
       <input id="search" class="search" type="search" placeholder="Search by title, location, organization, or category..." />
       <div class="filters">
@@ -71,9 +72,10 @@
     <dialog id="event-dialog" aria-labelledby="event-title">
       <h2 id="event-title"></h2><p id="event-organization" class="organization"></p>
       <p id="event-description"></p><p id="event-date"></p><p id="event-location"></p><p id="event-category"></p>
+      <p id="event-verified" class="muted"></p><a id="event-source" class="primary-link" target="_blank" rel="noopener noreferrer" hidden>View official opportunities ↗</a>
       <form method="dialog"><button class="primary-button">Close details</button></form>
     </dialog>
   </main>
-  <footer class="footer"><div class="shell">VolunteerConnect • Class project • Sample events and a shared demo student. Changes are visible to all visitors; use sample data only.</div></footer>
+  <footer class="footer"><div class="shell">VolunteerConnect • Real volunteer programs; sign-up happens with each organization. The hour tracker is a shared class demo—do not enter personal information.</div></footer>
 </body>
 </html>

@@ -55,6 +55,8 @@ input:focus,select:focus { outline:3px solid #bde6d8; border-color:var(--teal); 
 .secondary-button:hover { background:#eaf6f0; }
 .secondary-button:disabled { opacity:.6; cursor:wait; }
 .opportunity-card .secondary-button { margin:0 0 12px; }
+.official-link { display:block; text-align:center; margin-bottom:0; }
+.source-note { font-size:.75rem; color:var(--muted); margin:9px 0 14px; }
 .registration-row .secondary-button { margin-top:10px; font-size:.85rem; }
 .filters { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:14px; align-items:start; }
 .filters > button { margin-top:25px; }

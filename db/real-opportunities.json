@@ -1,0 +1,134 @@
+[
+  {
+    "title": "Food sorting and packing",
+    "organization": "Second Harvest Heartland",
+    "description": "Sort and pack food for distribution through local hunger-relief partners. Use the organization's shift calendar to select an available session.",
+    "location": "Brooklyn Park, Minnesota",
+    "category": "Community",
+    "schedule": "Choose an available packing shift",
+    "source_url": "https://www.2harvest.org/node/860",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Pack meals for children",
+    "organization": "Feed My Starving Children",
+    "description": "Hand-pack meals for children through an established meal-packing program. Reservations are required; choose a location and available session on the official site.",
+    "location": "Minnesota locations and other US packing sites",
+    "category": "Community",
+    "schedule": "Reservation required; see available sessions",
+    "source_url": "https://www.fmsc.org/get-involved/volunteer/",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Homebuilding and home repair",
+    "organization": "Twin Cities Habitat for Humanity",
+    "description": "Explore individual construction and home-repair volunteer openings supporting affordable housing. The organization lists current locations, schedules, and participation requirements.",
+    "location": "Twin Cities, Minnesota",
+    "category": "Community",
+    "schedule": "One-day and ongoing opportunities",
+    "source_url": "https://www.tchabitat.org/volunteer/individual",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "ReStore volunteer",
+    "organization": "Twin Cities Habitat for Humanity ReStore",
+    "description": "Help a nonprofit home-improvement store organize merchandise, support shoppers, or handle donations. Review training and age requirements before choosing a shift.",
+    "location": "Minneapolis, New Brighton, and Brooklyn Park, Minnesota",
+    "category": "Community",
+    "schedule": "Store shifts; check current openings",
+    "source_url": "https://restore.tchabitat.org/volunteer",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Adult literacy and English tutoring",
+    "organization": "Literacy Minnesota",
+    "description": "Support adult learners with English, reading, GED preparation, or computer basics. Explore tutoring and classroom-support placements and their required training.",
+    "location": "Minnesota; in-person and remote placements",
+    "category": "Education",
+    "schedule": "Apply for a placement; schedule varies",
+    "source_url": "https://www.literacymn.org/work-with-adults",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Prepare and serve community meals",
+    "organization": "Loaves & Fishes Minnesota",
+    "description": "Help prepare, package, serve, or clean up community meals. Find an individual volunteer shift at a participating meal site.",
+    "location": "Minnesota community meal sites",
+    "category": "Community",
+    "schedule": "Choose a meal-site shift",
+    "source_url": "https://www.loavesandfishesmn.org/volunteer/",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Deliver meals to neighbors",
+    "organization": "Metro Meals on Wheels",
+    "description": "Deliver meals and a friendly greeting through a neighborhood meal-delivery program. Submit an interest form to connect with a nearby delivery site.",
+    "location": "Twin Cities, Minnesota",
+    "category": "Community",
+    "schedule": "Coordinate a delivery route with the local program",
+    "source_url": "https://meals-on-wheels.com/volunteer/",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Restore natural habitats",
+    "organization": "Great River Greening",
+    "description": "Join public environmental-restoration events involving activities such as planting, seeding, or removing invasive plants. View the event calendar for locations and sign-up requirements.",
+    "location": "Minnesota restoration sites",
+    "category": "Environment",
+    "schedule": "Choose a public event on the official calendar",
+    "source_url": "https://www.greatrivergreening.org/volunteer",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Care for Saint Paul parks and natural areas",
+    "organization": "Saint Paul Parks and Recreation",
+    "description": "Explore park stewardship and natural-resources volunteer programs helping care for local parks, trails, gardens, and habitat. Check current assignments and application requirements.",
+    "location": "Saint Paul, Minnesota",
+    "category": "Environment",
+    "schedule": "Program and seasonal schedules vary",
+    "source_url": "https://www.stpaul.gov/departments/parks-and-recreation/natural-resources/natural-resources-volunteers",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Help with online research projects",
+    "organization": "Zooniverse",
+    "description": "Contribute to research by classifying project data online. Browse available projects and participate at your own pace; project activities and availability vary.",
+    "location": "Remote / online",
+    "category": "Research",
+    "schedule": "Flexible online participation",
+    "source_url": "https://www.zooniverse.org/get-involved/volunteer",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Provide visual assistance remotely",
+    "organization": "Be My Eyes",
+    "description": "Explore becoming a sighted volunteer through the Be My Eyes app, helping blind and low-vision users with visual tasks over live calls. Review the official app information and sign-up steps.",
+    "location": "Remote / smartphone app",
+    "category": "Accessibility",
+    "schedule": "On-demand calls through the app",
+    "source_url": "https://www.bemyeyes.com/bme-app/",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  },
+  {
+    "title": "Proofread public-domain books",
+    "organization": "Distributed Proofreaders",
+    "description": "Compare scanned book pages with digitized text and help correct them for public-domain e-books. Register and review the walkthrough; available proofreading pages may be limited.",
+    "location": "Remote / online",
+    "category": "Arts and Culture",
+    "schedule": "Flexible online work; current page limits may apply",
+    "source_url": "https://www.pgdp.net/c/",
+    "event_date": null,
+    "verified_on": "2026-12-12"
+  }
+]

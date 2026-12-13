@@ -15,6 +15,14 @@ CREATE TABLE IF NOT EXISTS opportunities (
   category VARCHAR(60) NOT NULL
 );
 
+-- Official program listings often have schedules rather than a single known date.
+ALTER TABLE opportunities ALTER COLUMN event_date DROP NOT NULL;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS source_url TEXT;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS verified_on DATE;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS schedule TEXT;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS is_sample BOOLEAN NOT NULL DEFAULT TRUE;
+CREATE UNIQUE INDEX IF NOT EXISTS opportunities_source_url_key ON opportunities(source_url);
+
 CREATE TABLE IF NOT EXISTS registrations (
   id SERIAL PRIMARY KEY,
   student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
