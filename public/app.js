@@ -1,3 +1,5 @@
+// AI-assisted by Codex: search, details, recommendations and tracker UI; verified with browser workflows.
+// Catalog links lead to official registration; saving locally does not reserve a volunteer place.
 const grid = document.querySelector('#opportunity-grid');
 const searchInput = document.querySelector('#search');
 const status = document.querySelector('#notification');

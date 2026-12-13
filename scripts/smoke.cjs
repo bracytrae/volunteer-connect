@@ -1,9 +1,10 @@
+// AI-assisted by Codex: read-only deployment checks gate promotion of the candidate revision.
 // Read-only deployment verification; never creates or deletes live demo data.
 const assert = require('node:assert/strict');
 const base = process.argv[2];
 if (!base || !/^https?:\/\//.test(base)) throw Error('Pass the application URL.');
 async function read(route) {
-  const response = await fetch(`${base}${route}`, { signal: AbortSignal.timeout(15000) });
+  const response = await fetch(`${base}${route}`, { signal: AbortSignal.timeout(45000) });
   assert.equal(response.status, 200, `${route} must return 200`);
   return response.json();
 }

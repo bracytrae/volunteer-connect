@@ -1,3 +1,4 @@
+# AI-assisted by Codex: tested main-only rollout with candidate verification before traffic promotion.
 name: VolunteerConnect CI/CD
 
 on:

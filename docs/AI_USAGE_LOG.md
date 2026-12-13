@@ -1,6 +1,6 @@
 # AI usage log — VolunteerConnect
 
-This document records actual AI use and independent verification for Unit 12.
+This document records actual AI assistance and verification across the project. Historical entries retain the outcomes known at the time; see later entries for fixes and current deployment status.
 
 | Date | Tool | Assistance | Verification / qualification |
 |---|---|---|---|
@@ -11,7 +11,7 @@ This document records actual AI use and independent verification for Unit 12.
 
 ## Reflection
 
-ChatGPT helped accelerate application scaffolding, testing setup, CI workflow configuration, and documentation. This generated work was verified rather than accepted on faith: the developer ran the Docker app and tests, validated registration locally, and checked CI results. The Cloud Run deployment was created successfully, but the website still has an unresolved runtime error and is not presented as fully functional online.
+During Unit 12, ChatGPT helped scaffold the application, testing setup, CI configuration and documentation. The developer ran the Docker app and tests, validated registration locally and checked CI. The initial Cloud Run site had a runtime error; the subsequent December implementation resolved it and verified live workflows. A later requested database stop is a separate operating limitation, not evidence that the original fix failed.
 
 GitHub Copilot is **not** listed as used because its actual usage was not confirmed. Add an accurate entry only if you used it.
 
@@ -26,3 +26,15 @@ Codex implemented server-side search/category/date filters, event details, regis
 Verification completed before cloud rollout: 23 automated tests passed, a fresh PostgreSQL 16 integration check passed, the Linux container built successfully, and browser checks confirmed recommendation/filter/detail/registration/hour/cancellation flows and persistence after refresh. Cloud results are recorded separately in DEPLOYMENT.md and must be assessed from their actual evidence.
 
 Cloud SQL provisioning and scoped runtime/deployment identities were explicitly approved by the developer. The database was stopped during the requested pause and restarted when deployment work resumed. Existing administrator credentials were not reset. No Copilot use or external generative-model recommendation call is claimed.
+
+## December 12, 2026 — real programs and final rubric work
+
+Codex replaced invented discovery listings with 12 official-source ongoing volunteer programs, preserving historical sample records and hour logs. The UI distinguishes saving interest from external organization registration. Twenty-six API/unit tests, actual PostgreSQL integration, a Linux container build and browser flows passed for that change. PR #4 merged and automatic run 49065508692 succeeded.
+
+After the developer requested stopping paid database compute, Codex stopped Cloud SQL and preserved a separately verified local assignment database backup. The developer then requested migration to Neon Free. Codex restored that local dataset, compared all four tables' counts/content checksums, configured secrets and a scoped runtime database role, and verified a Neon-backed Cloud Run revision and migration job. Browser checks confirmed real listings and the full save/log/remove/refresh workflow. The old cloud dataset was not represented as an exact copy of the local backup.
+
+Codex added a direct migration URL option, allowed more connection time for sleeping hosted databases, and reconciled setup, architecture, AI attribution and rollback documentation. Twenty-six tests and fresh PostgreSQL integration passed and the Linux image built. Automatic deployment of these final branch changes remains pending until PR merge.
+
+The developer explicitly approved deleting the old paid database and backups after the Neon app and portable backup were verified. Codex disabled final/retained backups, deleted `volunteerconnect-db`, verified the delete operation completed and confirmed empty project-level SQL instance/backup inventories. The old cloud-only demonstration history was discarded with approval; no claim of reversing already accrued charges is made.
+
+Specific corrections made during assistance: real integration checks supplement mocked API tests; cancellation preserves completed hours; unknown volunteer dates are not invented; quota-limited free database hosting is not described as an unconditional free Google Cloud deployment. Source comments identify assisted implementation sections. The developer remains responsible for reviewing the code, providing actual time tracking and personal reflections, and approving irreversible cleanup.

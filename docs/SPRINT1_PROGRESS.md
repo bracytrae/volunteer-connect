@@ -1,32 +1,30 @@
-# Sprint 1 progress and Confluence update template
+# Sprint 1 — MVP implementation record
 
-Copy and adapt this into Confluence. This is an editable work-in-progress record.
+This replaces the initial progress template with repository evidence. Actual Jira issue keys, sprint dates, statuses and hours require account verification; they are not inferred or fabricated.
 
-## Sprint goal
-Deliver an MVP of VolunteerConnect that lets a demo student view opportunities, register for an event, and record/view service hours. Demonstrate Docker, GitHub, CI, and a manual Cloud Run attempt.
+## Goal and review
 
-## User stories and actual status
+Deliver a shared-student MVP for browsing opportunities, registering/saving interest, viewing registrations, logging hours and seeing dashboard totals. PostgreSQL persists data; Docker packages the environment; GitHub records changes and CI.
 
-| Story | Jira issue key | Status | Hours logged | Evidence |
-|---|---|---|---|---|
-| View volunteer opportunities | KAN-? | To Do | — | — |
-| Register for an opportunity | KAN-? | To Do | — | — |
-| View registrations | KAN-? | To Do | — | — |
-| Log service hours | KAN-? | To Do | — | — |
-| View student dashboard | KAN-? | To Do | — | — |
+| MVP story | Evidence | Jira verification |
+|---|---|---|
+| Browse opportunities | Express endpoint and browser cards | Issue/status/time pending |
+| Register/save interest | Registration endpoint, conflicts and saved list | Issue/status/time pending |
+| View registrations/dashboard | Dashboard endpoint and UI | Issue/status/time pending |
+| Log service hours | Validation, persistent records and totals | Issue/status/time pending |
+| Run/share the MVP | Dockerfile, Compose, CI and merged PR #1 | Issue/status/time pending |
 
-Replace placeholder issue keys and statuses with those in your existing Jira sprint. **Do not add issues to Jira unless they fit your approved sprint plan.**
+[MVP PR #1](https://github.com/bracytrae/volunteer-connect/pull/1) records the initial Git workflow. The historical AI log records developer-confirmed local Docker/registration verification and nine tests. The initial Cloud Run deployment created a URL but had a runtime/database error. Later work resolved this; Sprint 1 is not represented as a fully working cloud release.
 
-## Decisions and trade-offs
-- One predefined demo student replaces account creation and authentication for the MVP.
-- PostgreSQL stores registrations and hour logs.
-- Seeded opportunities replace an admin content-management interface.
-- CI uses Jest/Supertest mocked database tests; live database integration must be checked manually.
+## Decisions
 
-## Progress report
-- Completed as of: [date/time]
-- GitHub PR(s): [link]
-- GitHub Actions: [link/result]
-- Docker smoke test: [what worked / what failed]
-- Cloud Run attempt: [URL or exact failure]
-- Remaining risks / next steps: [text]
+- A shared student focuses the MVP on service tracking; individual authentication/privacy isolation remain outside this educational demo.
+- PostgreSQL retains registrations and hours across application restarts.
+- Initial sample data avoided an organizer administration interface. Later work replaced sample discovery with official-source programs while retaining old logs.
+- Express serves assets and APIs from one application container plus the database.
+
+## Retrospective
+
+Engineering observations: local Docker success does not prove the cloud app works; production database configuration needs direct verification. Mocked API tests check validation, while later real PostgreSQL checks provide stronger schema/persistence evidence.
+
+The developer reports that mapping out the software development plan was challenging. A proposed improvement is to divide goals into small stories with acceptance criteria before coding. This was reported during final review, not backdated as an earlier Sprint 1 meeting. Actual development time is unconfirmed.
