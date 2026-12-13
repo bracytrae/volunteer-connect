@@ -37,8 +37,13 @@ VALUES ('Demo Student', 'demo@volunteerconnect.example')
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO opportunities (title, organization, description, location, event_date, category)
-VALUES
+SELECT * FROM (VALUES
   ('Community Food Drive', 'Neighborhood Food Bank', 'Help organize donations and prepare food packages for local families.', 'Community Center', CURRENT_DATE + 7, 'Community'),
   ('Park Cleanup', 'City Parks Volunteers', 'Work with other students to collect litter and care for green spaces.', 'Riverside Park', CURRENT_DATE + 12, 'Environment'),
   ('After-School Tutoring', 'Student Learning Network', 'Support younger students with reading and basic mathematics.', 'Learning Center', CURRENT_DATE + 16, 'Education'),
-  ('Winter Clothing Collection', 'Community Outreach Group', 'Sort donated coats, gloves, and warm clothing for neighbors.', 'Campus Student Center', CURRENT_DATE + 21, 'Community');
+  ('Winter Clothing Collection', 'Community Outreach Group', 'Sort donated coats, gloves, and warm clothing for neighbors.', 'Campus Student Center', CURRENT_DATE + 21, 'Community')
+) AS seed(title, organization, description, location, event_date, category)
+WHERE NOT EXISTS (
+  SELECT 1 FROM opportunities existing
+  WHERE existing.title = seed.title AND existing.organization = seed.organization
+);

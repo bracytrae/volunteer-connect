@@ -11,7 +11,7 @@
   <header class="site-header">
     <div class="shell header-content">
       <a href="/" class="brand" aria-label="VolunteerConnect home"><span class="brand-icon">V</span>VolunteerConnect</a>
-      <span class="demo-badge">Student demo</span>
+      <span class="demo-badge">Shared student demo</span>
     </div>
   </header>
 
@@ -42,14 +42,38 @@
       </div>
     </section>
 
+    <section class="recommendations" aria-labelledby="recommendations-title">
+      <div class="section-heading"><div><p class="eyebrow">YOUR NEXT CONNECTION</p><h2 id="recommendations-title">Recommended for you</h2></div></div>
+      <p class="muted">Tell us what matters to you. Our content-based recommender matches your interests with upcoming events you haven't registered for.</p>
+      <form id="interests-form" class="interests-form">
+        <label for="interests">Your interests</label>
+        <input id="interests" maxlength="500" placeholder="e.g. education, tutoring, environment, parks" />
+        <button class="primary-button" type="submit">Find my matches</button>
+      </form>
+      <p id="recommendation-status" class="muted" role="status"></p>
+      <div id="recommendation-grid" class="opportunity-grid"></div>
+    </section>
+
     <section id="opportunities" class="opportunities" aria-labelledby="opportunities-title">
       <div class="section-heading"><div><p class="eyebrow">FIND YOUR PURPOSE</p><h2 id="opportunities-title">Volunteer opportunities</h2></div></div>
       <label class="search-label" for="search">Search opportunities</label>
       <input id="search" class="search" type="search" placeholder="Search by title, location, organization, or category..." />
+      <div class="filters">
+        <div><label for="category">Category</label><select id="category"><option value="">All categories</option><option>Community</option><option>Education</option><option>Environment</option></select></div>
+        <div><label for="date-from">From date</label><input id="date-from" type="date" /></div>
+        <div><label for="date-to">Through date</label><input id="date-to" type="date" /></div>
+        <button id="clear-filters" class="secondary-button" type="button">Clear filters</button>
+      </div>
+      <p id="results-count" class="muted" role="status"></p>
       <div id="opportunity-grid" class="opportunity-grid"><p class="muted">Loading opportunities...</p></div>
     </section>
     <div id="notification" role="status" aria-live="polite" class="notification" hidden></div>
+    <dialog id="event-dialog" aria-labelledby="event-title">
+      <h2 id="event-title"></h2><p id="event-organization" class="organization"></p>
+      <p id="event-description"></p><p id="event-date"></p><p id="event-location"></p><p id="event-category"></p>
+      <form method="dialog"><button class="primary-button">Close details</button></form>
+    </dialog>
   </main>
-  <footer class="footer"><div class="shell">VolunteerConnect • Class project MVP • Sample events and demo student</div></footer>
+  <footer class="footer"><div class="shell">VolunteerConnect • Class project • Sample events and a shared demo student. Changes are visible to all visitors; use sample data only.</div></footer>
 </body>
 </html>

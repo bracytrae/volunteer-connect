@@ -1,8 +1,6 @@
-.gcloudignore
 .git
-.github
 node_modules
-coverage
 .env
 .env.*
+coverage
 gha-creds-*.json

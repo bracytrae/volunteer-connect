@@ -61,14 +61,36 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@v3
-      - name: Deploy existing Cloud Run service
+      - name: Build and push the tested container
         run: |
-          gcloud run deploy volunteerconnect --source . \
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          IMAGE="us-central1-docker.pkg.dev/recipe-sharing-app-cloud/volunteerconnect/app:${GITHUB_SHA}"
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Apply repeatable database initialization
+        run: |
+          gcloud run jobs update volunteerconnect-migrate --image "$IMAGE" \
             --project recipe-sharing-app-cloud --region us-central1 --quiet
-      - name: Verify live database-backed endpoints
+          gcloud run jobs execute volunteerconnect-migrate --wait \
+            --project recipe-sharing-app-cloud --region us-central1 --quiet
+      - name: Deploy a candidate without moving live traffic
         run: |
+          gcloud run deploy volunteerconnect --image "$IMAGE" \
+            --no-traffic --tag "candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --project recipe-sharing-app-cloud --region us-central1 --quiet
+      - name: Verify candidate database-backed endpoints
+        run: |
+          TAG="candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          URL="$(gcloud run services describe volunteerconnect --project recipe-sharing-app-cloud --region us-central1 --format=json | jq -r --arg tag "$TAG" '.status.traffic[] | select(.tag == $tag) | .url')"
+          test -n "$URL"
+          node scripts/smoke.cjs "$URL"
+          echo "CANDIDATE_TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Promote the verified revision and remove the temporary tag
+        run: |
+          REVISION="$(gcloud run services describe volunteerconnect --project recipe-sharing-app-cloud --region us-central1 --format=json | jq -r --arg tag "$CANDIDATE_TAG" '.status.traffic[] | select(.tag == $tag) | .revisionName')"
+          gcloud run services update-traffic volunteerconnect --to-revisions "$REVISION=100" \
+            --remove-tags "$CANDIDATE_TAG" --project recipe-sharing-app-cloud --region us-central1 --quiet
           URL="$(gcloud run services describe volunteerconnect --project recipe-sharing-app-cloud --region us-central1 --format='value(status.url)')"
-          curl --fail --silent --show-error --retry 5 "$URL/api/health" | jq -e '.status == "ok"'
-          curl --fail --silent --show-error --retry 5 "$URL/api/opportunities" | jq -e '.opportunities | type == "array" and length > 0'
-          curl --fail --silent --show-error --retry 5 "$URL/api/dashboard" | jq -e '.student != null and (.totalHours | type == "number")'
-          echo "Verified deployment: $URL"
+          node scripts/smoke.cjs "$URL"
+          echo "Verified deployment: $URL" >> "$GITHUB_STEP_SUMMARY"
