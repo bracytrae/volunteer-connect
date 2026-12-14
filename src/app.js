@@ -159,8 +159,15 @@ app.post('/api/hours', handle(async (req, res) => {
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'API route not found.' }));
 app.use((err, _req, res, _next) => {
+  // AI-assisted by Codex: report parser failures without echoing submitted data.
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Send a valid JSON request body.' });
+  }
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request body must be 10 KB or smaller.' });
+  }
   console.error('API error:', err);
-  res.status(500).json({ error: 'Server error. Check the terminal for details.' });
+  res.status(500).json({ error: 'Something went wrong. Please try again shortly.' });
 });
 
 module.exports = app;

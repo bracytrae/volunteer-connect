@@ -1,37 +1,30 @@
-# Unit 12 MVP submission checklist
+# Unit 12 MVP checklist — final reconciliation
 
-**Important:** Only check items after performing them. These documents are templates, not evidence of completed work.
+This was originally an unchecked template. Verified entries below were reconciled on December 13, 2026; later cloud fixes are not represented as completed during Unit 12. See [Sprint 1 history](SPRINT1_PROGRESS.md), [current deployment](DEPLOYMENT.md) and [final rubric audit](RUBRIC_AUDIT.md).
 
-## Core app
-- [ ] Run `docker compose up --build` successfully.
-- [ ] Visit `http://localhost:3000` and perform an end-to-end demo: view events > register > log hours > refresh dashboard.
-- [ ] Run `npm install` and `npm test` successfully; retain test output or screenshots.
-- [ ] Record any remaining known defects.
+## Application, Git and Docker
 
-## GitHub / workflows
-- [ ] Publish source code to a GitHub repo.
-- [ ] Commit `package-lock.json` after installing dependencies.
-- [ ] Make at least one **real code or documentation change** on a feature branch, with a meaningful commit message.
-- [ ] Push feature branch; open a PR targeting `main`; review CI; merge PR.
-- [ ] Check GitHub Actions result; fix any failures.
-- [ ] If available, configure branch protection requiring PRs; record any plan restrictions.
-- [ ] Include repo URL in submission.
+- [x] MVP browse, save/register, log-hours and dashboard workflows implemented; original feature PR #1 merged November 20.
+- [x] Source, lockfile, descriptive commits, feature branches and PRs published in [GitHub](https://github.com/bracytrae/volunteer-connect).
+- [x] Local Docker/PostgreSQL workflow and tests verified; later real PostgreSQL integration supplements mocked tests.
+- [x] Root Dockerfile and README document Compose and standalone container use. Example passwords are disposable development values.
+- [x] Current app retains saved interests and hours in hosted PostgreSQL across rollouts.
+- [ ] Separate native Windows/Linux desktop execution is not claimed; Linux container builds and macOS-hosted Docker checks are the available evidence.
 
-## Docker / cloud
-- [ ] Run web and PostgreSQL with Docker Compose.
-- [ ] Attempt **manual** Google Cloud Run deployment from project root.
-- [ ] Record Cloud service URL **if generated**, otherwise actual error and attempt evidence.
-- [ ] Document limitation: without a remote PostgreSQL database, static UI and `/api/health` may load on Cloud Run, but live feature API calls will fail.
+## Cloud chronology
 
-## Jira and Confluence
-- [ ] Update Sprint 1 issues with actual To Do / In Progress / Done statuses.
-- [ ] Log actual time spent against issues; do not invent hours.
-- [ ] Update Confluence with progress, architecture, blockers, decisions, and evidence.
-- [ ] Verify view permissions of **both** project/space URLs in an incognito browser.
-- [ ] Check if Jira plan supports public view (Atlassian currently notes Free Jira sites cannot open projects publicly).
-- [ ] Include Jira URL and Confluence URL in submission.
+- [x] Manual Cloud Run deployment produced a URL on November 22; its original database failure is preserved in [the historical attempt record](CLOUD_RUN_ATTEMPT.md).
+- [x] Later sprints resolved the failure and verified full cloud functionality, automated deployment and persistence.
+- [x] Current [Google Cloud app](https://volunteerconnect-935566074245.us-central1.run.app) uses Neon Free; the retired Cloud SQL instance/backups were deleted with approval.
 
-## README / AI use
-- [ ] Update README with actual status, setup, tests, limitations, and working links.
-- [ ] Record actual AI-tool prompts, tasks, suggestions, corrections, and verification in `docs/AI_USAGE_LOG.md`.
-- [ ] Include four submitted links in your course submission.
+## Project management and documentation
+
+- [x] Current implementation statuses reconciled against code/live checks; three named sprint records and published reviews/retrospectives exist.
+- [x] README includes actual setup, architecture, tests, limitations, cloud configuration, AI usage and submission links.
+- [x] [Confluence space](https://bracytrae.atlassian.net/wiki/spaces/VC/overview) and report published; anonymous View only access verified.
+- [ ] Actual development hours remain unconfirmed; they were not inferred from commit timestamps.
+- [ ] Missing original Sprint 1/3 execution dates were not fabricated. Final reconciliation is distinguished from historical planning.
+- [ ] Jira's team-managed project cannot support anonymous viewing; instructor guidance is needed for the strict public-Jira condition.
+- [ ] Course-portal submission has not been performed.
+
+The [final submission checklist](FINAL_SUBMISSION.md) controls current readiness. This historical checklist does not establish that every final rubric item is satisfied.

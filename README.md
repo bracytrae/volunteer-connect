@@ -100,6 +100,7 @@ Examples of iteration include supplementing mocked queries with real PostgreSQL 
 |---|---|
 | `GET /api/health` | Process health |
 | `GET /api/ready` | Database readiness |
+| `GET /api/categories` | Categories represented in the real directory |
 | `GET /api/opportunities?q=&category=&from=&to=` | Search/filter events |
 | `GET /api/opportunities/:id` | Event details |
 | `GET /api/recommendations?interests=` | Up to three interest matches |
@@ -121,6 +122,7 @@ Examples of iteration include supplementing mocked queries with real PostgreSQL 
 - [Direct public report link](https://bracytrae.atlassian.net/wiki/external/NDY5YzcyMzczODMyNDVmZmIzYWU2Y2MzMzYwNjZhOGQ)
 - [Confluence documentation source](docs/CONFLUENCE_PROJECT.md)
 - [Final project evidence checklist](docs/FINAL_SUBMISSION.md)
+- [Line-by-line final rubric audit](docs/RUBRIC_AUDIT.md), including historical planning and access limitations
 
 This class demonstration has no individual sign-in, data isolation, event capacity management, or independent verification of self-reported hours. Recommendations rank the real catalog's text. A production release would require individual accounts and authorization.
 

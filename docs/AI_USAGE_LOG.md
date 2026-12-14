@@ -43,4 +43,12 @@ After the developer signed in, Codex updated existing stories/subtasks to match 
 
 Codex published the Confluence report and updated the space overview. The developer explicitly approved public read-only viewing. Confluence's site-entry prerequisite was enabled with public user-profile viewing left off; VC anonymous users have the special View only role. A credential-free documented API call returned only VC and retrieved the report. Jira's team-managed project type does not support anonymous visitors, so its access settings were preserved and the grading gap documented rather than starting a paid upgrade or migrating records.
 
+## December 13, 2026 — detailed rubric audit
+
+At the developer's request, Codex inspected the full rubric against source, workflow, Git history, PR review records, Jira fields and the deployed UI. PR #3/#5 had no recorded reviews/discussion at audit time; existing AI diff-review descriptions were not presented as independent approval. The audit PR records a present-day AI-assisted review before merge.
+
+Local requests reproduced malformed/oversized JSON being returned as generic server errors. Codex added safe 400/413 messages and three regression checks, including protection against exposing internal database error details. All 29 local tests passed. A runtime dependency audit reported no known vulnerabilities; a targeted private-key/provider-token scan across 28 commits and 92 unique blobs found no matches. Those checks are limited evidence, not an exhaustive security guarantee.
+
+Codex reconciled an old unchecked MVP template, labeled the original cloud failure as historical, added the missing category API documentation and created a requirement-by-requirement evidence audit. Browser checks verified the rendered UI, literacy filtering, program details/official source and reset to 12 listings without modifying production service hours. Missing native point fields, unknown elapsed hours and incomplete Sprint 1/3 execution records remain explicit; no historical planning evidence was fabricated.
+
 Specific corrections made during assistance: real integration checks supplement mocked API tests; cancellation preserves completed hours; unknown volunteer dates are not invented; quota-limited free database hosting is not described as an unconditional free Google Cloud deployment. Source comments identify assisted implementation sections. The developer remains responsible for reviewing the code, providing actual time tracking and personal reflections, and approving irreversible cleanup.
