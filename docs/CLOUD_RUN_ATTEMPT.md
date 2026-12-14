@@ -1,5 +1,7 @@
 # Cloud Run manual deployment attempt guide and record
 
+**Historical Unit 12 record.** The database/runtime failure below was resolved in later sprints. The current Neon-backed application is fully deployed; see [the current deployment record](DEPLOYMENT.md) and [final submission checklist](FINAL_SUBMISSION.md). Keep this earlier attempt as historical evidence, not as the current operating status.
+
 Prerequisites: Google Cloud SDK (`gcloud`), signed-in account, selected project, permissions, billing, and required APIs. `Dockerfile` exists in the project root.
 
 From the extracted `volunteerconnect-mvp` directory:

@@ -1,6 +1,6 @@
 # Final project evidence and remaining checks
 
-This checklist maps the supplied 200-point rubric to evidence. It records verified work, not a predicted grade. Last reviewed December 12, 2026: implementation, Neon migration, automatic deployment, Jira reconciliation and public Confluence documentation are verified. **Anonymous Jira viewing and actual time tracking remain unresolved.**
+This checklist maps the supplied 200-point rubric to evidence. It records verified work, not a predicted grade. Last reviewed December 13, 2026: implementation, Neon migration, automatic deployment, Jira reconciliation and public Confluence documentation are verified. **Anonymous Jira viewing, actual time tracking and parts of the historical sprint-planning record remain unresolved.** See the [line-by-line rubric audit](RUBRIC_AUDIT.md) for the evidence and limits of every rubric row.
 
 | Component | Points | Evidence | Remaining verification |
 |---|---:|---|---|
@@ -30,6 +30,8 @@ This checklist maps the supplied 200-point rubric to evidence. It records verifi
 - Successful catalog automatic deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49065508692
 - Neon/documentation implementation: https://github.com/bracytrae/volunteer-connect/pull/5
 - Successful Neon automatic main deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49068723205
+- Final evidence documentation: https://github.com/bracytrae/volunteer-connect/pull/6
+- Successful documentation automatic deployment: https://github.com/bracytrae/volunteer-connect/actions/runs/49074594869
 
 The app now uses Neon, and the former Cloud SQL instance was deleted with explicit approval. Project-level checks found no remaining SQL instances or retained/final backups. Neither supplied technical resource requires Cloud SQL specifically. A fresh portable backup was restored in local PostgreSQL and compared with live Neon across all four tables. It contains the assignment dataset and two demonstration hour logs, not an exact snapshot of the retired Cloud SQL copy.
 
@@ -60,6 +62,8 @@ Jira's UI identifies VC as a **team-managed software project**. Open/Limited/Pri
 The developer explicitly approved public read-only Confluence viewing. VC anonymous users have the special **View only** role; public profile viewing remains off. A documented API request with **no credentials or cookies** returned only the VC space and retrieved the full report with the real sprint/deployment evidence. Other spaces were not exposed. HTTP 200 responses from the generic web app shell alone were not treated as proof of public access. No paid plan change was made; future availability depends on the account's existing plan.
 
 Jira's actual implementation records are reconciled, including original MVP subtasks left To Do under Done parents and the three feature epics. Unassessed placeholder tasks such as VC-3 and VC-36 were not claimed complete. Sprint 2 closed with five completed stories and ten completed subtasks. Original missing execution dates for the other existing sprint plans were not backdated, and unknown elapsed hours were not invented. These limitations must remain visible to the instructor.
+
+Complexity estimates were recorded in story descriptions during final reconciliation, not entered as native Jira point fields or represented as original planning estimates. Sprint 1/3 plans and final-review retrospectives do not prove contemporaneous execution/time tracking. The audit records these as possible project-management deductions, not completed historical requirements.
 
 ## Backup recovery
 

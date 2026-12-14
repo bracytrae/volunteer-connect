@@ -5,6 +5,34 @@ const app = require('../src/app');
 const { recommend } = require('../src/recommendations');
 beforeEach(() => jest.clearAllMocks());
 
+// AI-assisted by Codex: regression checks from the final error-handling audit.
+test('malformed JSON returns an actionable 400 without exposing the request', async () => {
+  const response = await request(app).post('/api/hours')
+    .set('Content-Type', 'application/json').send('{"private-input":');
+  expect(response.status).toBe(400);
+  expect(response.body).toEqual({ error: 'Send a valid JSON request body.' });
+  expect(db.query).not.toHaveBeenCalled();
+});
+
+test('oversized JSON returns 413 before querying the database', async () => {
+  const response = await request(app).post('/api/hours').send({ input: 'x'.repeat(11000) });
+  expect(response.status).toBe(413);
+  expect(response.body).toEqual({ error: 'Request body must be 10 KB or smaller.' });
+  expect(db.query).not.toHaveBeenCalled();
+});
+
+test('database failures return a generic error without internal connection details', async () => {
+  const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+  db.query.mockRejectedValueOnce(new Error('internal connection detail'));
+  try {
+    const response = await request(app).get('/api/dashboard');
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Something went wrong. Please try again shortly.' });
+  } finally {
+    log.mockRestore();
+  }
+});
+
 test('search and category values are passed as SQL parameters', async () => {
   db.query.mockResolvedValueOnce({ rows: [] });
   await request(app).get('/api/opportunities').query({ q: "' OR 1=1 --", category: 'Education' }).expect(200);
