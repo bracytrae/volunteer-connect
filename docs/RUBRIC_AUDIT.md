@@ -80,6 +80,8 @@ Instructor guidance is required on authenticated Jira access and assessment of m
 
 After the audit, the developer requested a reconstruction from available evidence. The [sourced development timeline](RECONSTRUCTED_DEVELOPMENT.md) separates confirmed milestones, inferred coursework grouping and unknowns. Reconstructed windows were added to the existing Sprint 1/3 Jira goals and public report, preserving native dates. The reconstruction strengthens evidence of delivered work but does not establish original sprint execution dates, actual hours or independent review approval.
 
+The developer then identified Codex activity as another time source. Recorded durations for 25 completed turns support **2 hours, 16 minutes, 28 seconds of assisted elapsed session time**, with a [documented method and sanitized CSV](RECONSTRUCTED_DEVELOPMENT.md#reconstructed-codex-assisted-session-time). This recovers a real session metric beyond commit dates. It includes inside-turn waits/Q&A and cannot establish student hands-on hours, earlier MVP time or contemporaneous per-issue tracking; instructor interpretation remains relevant.
+
 ## Audit corrections and validation
 
 - Fixed JSON parser errors with regression coverage for malformed/oversized input and safe internal errors. [Express documents these parser error types](https://expressjs.com/en/resources/middleware/body-parser/).

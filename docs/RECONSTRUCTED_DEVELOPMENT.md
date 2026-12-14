@@ -51,11 +51,28 @@ The following are engineering conclusions based on observed results, not invente
 - **Features and polish:** Official-source programs made the directory useful; saved interest was clearly distinguished from actual signup. Free database migration needed data/restore checks and honest quota/cost documentation. The final audit caught malformed/oversized request handling and added regressions.
 - **Developer-reported observation:** “mapping out my plan for developing the software” was challenging. Smaller stories with acceptance criteria are a proposed improvement, not another quotation or a claimed earlier action.
 
+## Reconstructed Codex-assisted session time
+
+The developer correctly pointed out that Codex activity provides a time source beyond Git commits. A December 13 review of this chat's recorded turn metadata found **25 completed turns totaling 8,188.012 seconds: 2 hours, 16 minutes, 28 seconds (about 2.27 hours)**. This frozen snapshot ends with the completed clarification at **December 13, 2026, 9:31:31 PM America/Chicago**; the time-recording request itself and later work are excluded.
+
+| Local date | Completed-turn elapsed time allocated to that date |
+|---|---:|
+| December 11 | 21 minutes, 45.461 seconds |
+| December 12 | 1 hour, 23 minutes, 58.289 seconds |
+| December 13 | 30 minutes, 44.262 seconds |
+| **Total** | **2 hours, 16 minutes, 28.012 seconds** |
+
+Method: sum Codex's recorded `durationMs` for completed turns only. Exclude all gaps between turns, including the school/overnight pauses. Exclude two failed turns, one interrupted turn and the current in-progress request. Split a completed turn crossing local midnight between its two calendar dates. The [sanitized session evidence CSV](evidence/codex-session-times.csv) contains the 25 start/end/duration records without chat text, credentials, private URLs or internal chat identifiers. Source timestamps are recorded to whole seconds, while duration is recorded to milliseconds; tiny differences between subtracting the displayed timestamps and recorded duration are expected.
+
+**What this measures:** reconstructed Codex-assisted elapsed session time for this chat, including implementation, testing, deployment, documentation, project Q&A and tool/build/approval waits occurring inside completed turns. It is **not a measurement of the student's hands-on hours**, active coding time or full project effort. The record does not prove the student was present throughout each turn. One failed turn contained migration work; excluding it means the total omits some real assisted activity. The earlier MVP work predates this chat, and mixed CI/CD/feature turns cannot be apportioned reliably between sprints from these metadata alone.
+
+This is a useful, source-based disclosure for the time section. It does not retroactively create contemporaneous per-issue work logs or satisfy a requirement for measured personal hours without instructor acceptance. Previously unknown personal hours remain unknown; the newly recovered session metric should be presented alongside that limitation.
+
 ## Facts that cannot be inferred reliably
 
 | Missing item | Accurate record / next step |
 |---|---|
-| Actual hours per issue or sprint | **Unknown.** No numerical timesheet is supported by these sources. If the developer later supplies a good-faith estimate, label it retrospective and distinguish it from contemporaneous tracking. Do not substitute commit gaps or story points for hours. |
+| Student's actual hours per issue or sprint | **Unknown.** The recorded Codex session metric above supports assisted elapsed time, not a personal timesheet. A later developer-supplied estimate must be labeled retrospective. Do not substitute commit gaps, story points or unattended agent time for measured student effort. |
 | Original Sprint 1/3 execution calendar | **Unconfirmed.** Use the activity windows above as reconstructed evidence; do not overwrite native dates as though they were original. |
 | Independent code-review approval | **Not established.** PR #7 records present-day AI-assisted review; it is not a peer's approval. |
 | Public Jira availability | **Not an inference question.** The existing team-managed type does not support anonymous access; an instructor-approved alternative or separately planned eligible migration is needed. |
