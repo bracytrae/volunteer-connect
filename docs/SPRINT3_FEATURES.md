@@ -2,6 +2,8 @@
 
 This record maps completed implementation to the final coursework sprint. Jira dates and time must reflect the actual record; do not backdate work to make it appear that a sprint ran earlier.
 
+At the developer's request, Git evidence was reconstructed on December 13: **observed feature/polish activity December 12–13, 2026** (America/Chicago). PR #3 bundled features with CI/cloud changes; PRs #4–7 delivered the real catalog, Neon, public evidence and final error fixes. The window overlaps Sprint 2 and is not an original sprint calendar or hours worked. The existing Jira sprint goal includes the labeled window/source; native dates were unchanged. See the [sourced reconstruction](RECONSTRUCTED_DEVELOPMENT.md).
+
 ## Goal
 
 Help students discover real programs, assess them and track completed service, while using the tested deployment pipeline to publish changes safely.

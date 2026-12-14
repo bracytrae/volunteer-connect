@@ -2,6 +2,8 @@
 
 ## Goal and implementation
 
+Reconstructed from Git on December 13: **core CI/CD activity December 11–12, 2026**, with final documentation afterward (America/Chicago). December 11 introduced real PostgreSQL checks and deployment gating; December 12 delivered the verified cloud rollout. This is an activity window, not elapsed effort or replacement native Jira dates. See the [sourced reconstruction](RECONSTRUCTED_DEVELOPMENT.md).
+
 Test every push and pull request with Jest/Supertest, a disposable PostgreSQL 16 database, and a Docker build. Only a tested `main` revision can deploy. GitHub authenticates using repository/branch-restricted Workload Identity Federation; no service-account key is exported.
 
 ## Jira stories

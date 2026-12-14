@@ -65,6 +65,8 @@ Jira's actual implementation records are reconciled, including original MVP subt
 
 Complexity estimates were recorded in story descriptions during final reconciliation, not entered as native Jira point fields or represented as original planning estimates. Sprint 1/3 plans and final-review retrospectives do not prove contemporaneous execution/time tracking. The audit records these as possible project-management deductions, not completed historical requirements.
 
+The developer requested inference from available evidence. The [reconstructed development record](RECONSTRUCTED_DEVELOPMENT.md) now supplies sourced activity windows: MVP November 15–22; core CI/CD December 11–12 with later documentation; features/polish December 12–13 (America/Chicago). Sprint 1/3 Jira goals and the Confluence report include the explicitly retrospective reconstruction. These windows overlap where the actual work overlaps; no native execution dates, numerical hours or independent approvals were invented. This improves traceability without turning missing original records into completed requirements.
+
 ## Backup recovery
 
 The developer has a separately saved portable SQL backup. Restore it into an empty database with `psql --single-transaction -v ON_ERROR_STOP=1 --file=BACKUP.sql`. This portable export omits only Neon's internal `pg_attver` column metadata, which upstream PostgreSQL 16 rejects; schema, data and sequence SQL remain. A complete transactional restore succeeded and all four restored tables matched live content checksums. Do not commit database backups or credentials to this repository.
