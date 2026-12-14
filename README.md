@@ -123,6 +123,7 @@ Examples of iteration include supplementing mocked queries with real PostgreSQL 
 - [Confluence documentation source](docs/CONFLUENCE_PROJECT.md)
 - [Final project evidence checklist](docs/FINAL_SUBMISSION.md)
 - [Line-by-line final rubric audit](docs/RUBRIC_AUDIT.md), including historical planning and access limitations
+- [Reconstructed development timeline](docs/RECONSTRUCTED_DEVELOPMENT.md), sourced to commits/PRs and labeled separately from original sprint dates and hours
 
 This class demonstration has no individual sign-in, data isolation, event capacity management, or independent verification of self-reported hours. Recommendations rank the real catalog's text. A production release would require individual accounts and authorization.
 

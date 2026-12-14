@@ -2,6 +2,8 @@
 
 This replaces the initial progress template with repository and Jira evidence. Existing implementation records were verified and reconciled on December 12, 2026. Missing sprint execution dates and actual hours are not inferred or fabricated.
 
+At the developer's request, Git evidence was reconstructed on December 13: **observed MVP activity November 15–22, 2026** (America/Chicago). This window covers initialization, PR #1 implementation and PR #2 documentation/cloud-attempt evidence. It is not an original sprint calendar or hours worked. The labeled window/source were added to the existing Jira sprint goal with native dates unchanged. See the [sourced reconstruction](RECONSTRUCTED_DEVELOPMENT.md).
+
 ## Goal and review
 
 Deliver a shared-student MVP for browsing opportunities, registering/saving interest, viewing registrations, logging hours and seeing dashboard totals. PostgreSQL persists data; Docker packages the environment; GitHub records changes and CI.

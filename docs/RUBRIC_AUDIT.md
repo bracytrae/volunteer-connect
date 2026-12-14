@@ -78,6 +78,8 @@ This review maps the supplied 200-point rubric and four required submission link
 
 Instructor guidance is required on authenticated Jira access and assessment of missing time/planning history. Public Confluence evidence does not automatically satisfy the public-Jira condition. No A or full-credit guarantee is justified. The course portal has not been submitted.
 
+After the audit, the developer requested a reconstruction from available evidence. The [sourced development timeline](RECONSTRUCTED_DEVELOPMENT.md) separates confirmed milestones, inferred coursework grouping and unknowns. Reconstructed windows were added to the existing Sprint 1/3 Jira goals and public report, preserving native dates. The reconstruction strengthens evidence of delivered work but does not establish original sprint execution dates, actual hours or independent review approval.
+
 ## Audit corrections and validation
 
 - Fixed JSON parser errors with regression coverage for malformed/oversized input and safe internal errors. [Express documents these parser error types](https://expressjs.com/en/resources/middleware/body-parser/).
